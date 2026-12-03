@@ -240,7 +240,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   min-height: 77px;
   padding: var(--s-xs);
   border-radius: var(--r-l);
-  color: var(--heading);
+  color: var(--white);
   transition: color .4s;
 }
 .navbar-bg {
@@ -249,7 +249,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   z-index: -1;
   border-radius: var(--r-l);
   background: var(--white);
-  opacity: 1;
+  opacity: 0;
   box-shadow: 0 12px 40px #1111131a;
   pointer-events: none;
   transition: opacity .4s;
