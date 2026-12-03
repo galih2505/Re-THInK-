@@ -1,0 +1,54 @@
+---
+/** "Measured impact": the four figures (STATS) over a band of bars (BAR_TOPS), both in src/content/home.ts. */
+import {BAR_TOPS, STATS} from '../../content/home';
+import Button from '../ui/Button.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+const position = ['is-1', 'is-2', 'is-3', ''];
+// 68 bars, 14px wide, one every 21.28px: a column fading in from the dark band, with a brighter rounded bar inside.
+const bars = BAR_TOPS.map((top, i) => ({x: (i * 21.28).toFixed(2), top}));
+---
+
+<section class="impact" id="impact">
+  <div class="dot-pattern"></div>
+  <div class="container">
+    <div class="impact-inner">
+      <div class="impact-header">
+        <SectionLabel text="MEASURED IMPACT" mods="is-light impact-label" />
+        <h2 class="impact-title">Fewer Footprints, Stronger Communities,<br />Measurable Change.</h2>
+      </div>
+      <div class="impact-content">
+        <Button text="Read More About Us" variant="light" href="/about/" />
+        <div class="impact-stats">
+          {
+            STATS.map((stat, i) => (
+              <div class:list={['impact-stat', position[i]]}>
+                <p class="impact-stat-number" data-count data-count-delay={(i * 0.15).toFixed(2)}>
+                  {stat.value}
+                </p>
+                <div class="impact-stat-text">
+                  <p class="impact-stat-title">{stat.title}</p>
+                  <p class="impact-stat-caption">{stat.caption}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="impact-bars" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="barb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#112522"></stop><stop offset=".3" stop-color="#536360"></stop><stop offset="1" stop-color="#5d6d68"></stop></linearGradient>
+      <linearGradient id="barf" gradientUnits="userSpaceOnUse" x1="0" y1="77" x2="0" y2="210"><stop offset="0" stop-color="#8f9c98"></stop><stop offset=".3" stop-color="#98a49f"></stop><stop offset="1" stop-color="#6e8179"></stop></linearGradient>
+    </defs>
+    {
+      bars.map(bar => (
+        <>
+          <rect x={bar.x} y="37" width="14" height="173" fill="url(#barb)" />
+          <rect x={bar.x} y={bar.top} width="14" height={220 - bar.top} rx="7" fill="url(#barf)" />
+        </>
+      ))
+    }
+  </svg>
+</section>

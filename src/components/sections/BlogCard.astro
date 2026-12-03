@@ -1,0 +1,23 @@
+---
+/** One post as a card (home page, blog list, "keep reading"). */
+import {type BlogPost, formatDate, postHref} from '../../lib/posts';
+import ArrowBox from '../ui/ArrowBox.astro';
+import PostPicture from './PostPicture.astro';
+
+interface Props {
+  post: BlogPost;
+}
+const {post} = Astro.props;
+const {data} = post;
+---
+
+<article class="blog-card">
+  <div class="blog-media"><PostPicture post={post} class="blog-image" sizes="(min-width: 992px) 400px, 100vw" /></div>
+  <div class="blog-content">
+    <div class="blog-text-wrapper">
+      <div class="blog-meta"><p class:list={['blog-tag', data.tone && `is-${data.tone}`]}>{data.category}</p><p class="blog-date">{formatDate(data.publishedAt)}</p></div>
+      <div class="blog-title-wrapper"><h3 class="blog-title">{data.title}</h3><p class="paragraph">{data.description}</p></div>
+    </div>
+    <a class="case-link is-dark" href={postHref(post)}>Read More <ArrowBox mods="is-dark" /></a>
+  </div>
+</article>

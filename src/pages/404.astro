@@ -1,16 +1,18 @@
 ---
 /** Built as `404.html` at the root: the platform answers every missing path with it. */
+import Button from '../components/ui/Button.astro';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Page not found" noindex>
-  <section class="wrap narrow section center">
-    <p class="eyebrow">404</p>
-    <h1>This page doesn't exist</h1>
-    <p class="lede">The link may be old, or the address mistyped.</p>
-    <div class="actions">
-      <a class="button" href="/">Go to the home page</a>
-      <a class="button ghost" href="/blog/">Read the blog</a>
+<Base title="Page not found" description="Page not found." noindex light>
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found-inner">
+        <p class="not-found-code">404</p>
+        <h1 class="heading-style-h1"><span>This Path Isn’t</span> <span class="page-hero-accent">On The Map</span></h1>
+        <p class="page-hero-text">The page you were looking for has moved or never existed. Let’s get you back on a good trail.</p>
+        <div class="page-hero-actions"><Button text="Back To Home" href="/" /><Button text="Contact Us" variant="ghost" /></div>
+      </div>
     </div>
   </section>
 </Base>

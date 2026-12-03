@@ -1,27 +1,114 @@
 ---
 /**
- * Contact. A static site cannot receive a form post, so the page offers an
- * email link (`mailto:`) and, when `CONTACT.formUrl` is set, a link to a form
- * the owner hosts elsewhere. A form that STORES messages needs the app template.
+ * /contact/: contact details and the message form. A static site cannot receive a form, so
+ * "Send Message" opens the visitor's email app with the message filled in, addressed to
+ * CONTACT.email (src/content/site.ts; behaviour: src/scripts/site.ts).
  */
-import Base from '../layouts/Base.astro';
+import Faq from '../components/sections/Faq.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import ArrowBox from '../components/ui/ArrowBox.astro';
+import Icon from '../components/ui/Icon.astro';
+import Scene from '../components/ui/Scene.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import {PLANS} from '../content/pricing';
+import {SERVICES} from '../content/services';
 import {CONTACT} from '../content/site';
+import Base from '../layouts/Base.astro';
 
-const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.subject)}`;
-const formUrl = /^https:\/\//.test(CONTACT.formUrl) ? CONTACT.formUrl : null;
+const types = [
+  ['destination', 'Destination or tourism office'],
+  ['hotel', 'Hotel, lodge or resort'],
+  ['operator', 'Tour operator'],
+  ['park', 'Park or heritage site'],
+  ['other', 'Something else'],
+];
 ---
 
-<Base title={CONTACT.title} description={CONTACT.lede}>
-  <section class="wrap narrow section">
-    <h1>{CONTACT.title}</h1>
-    <p class="lede">{CONTACT.lede}</p>
-    <div class="card contact-card">
-      <h2>Email us</h2>
-      <p><a href={mailto}>{CONTACT.email}</a></p>
-      <div class="actions">
-        <a class="button" href={mailto}>Write an email</a>
-        {formUrl && <a class="button ghost" href={formUrl} rel="noopener">Use the contact form</a>}
+<Base title="Contact" description="Book a free 20-minute call with a Re-THInK adviser." light current="contact">
+  <header class="contact-hero">
+    <div class="container">
+      <div class="contact-hero-inner">
+        <div class="contact-hero-media">
+          <Scene name="cta" class="contact-hero-image" />
+          <div class="contact-hero-badge"><span class="contact-hero-badge-icon"><Icon name="clock" /></span>We reply within one working day</div>
+        </div>
+        <div class="contact-hero-content">
+          <div class="contact-hero-heading">
+            <SectionLabel text="CONTACT US" />
+            <h1 class="heading-style-h1"><span>Let’s Rethink Tourism</span> <span class="page-hero-accent">For Your Place</span></h1>
+            <p class="page-hero-text">Tell us a little about your destination, property or team. A senior adviser will reply within one working day to arrange a free 20-minute call.</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-detail"><p class="contact-detail-label">Email</p><a class="contact-detail-value" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div>
+            <div class="contact-detail">
+              <p class="contact-detail-label">Phone</p>
+              {
+                CONTACT.phone ? (
+                  <a class="contact-detail-value" href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>
+                ) : (
+                  <p class="contact-detail-value">Add your phone number</p>
+                )
+              }
+            </div>
+            <div class="contact-detail"><p class="contact-detail-label">Working hours</p><p class="contact-detail-value">{CONTACT.hours}</p></div>
+            <div class="contact-detail"><p class="contact-detail-label">Where we work</p><p class="contact-detail-value">{CONTACT.where}</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="contact-form-section" id="form">
+    <div class="container">
+      <div class="contact-form-inner">
+        <div class="section-header"><SectionLabel text="SEND A MESSAGE" /><h2 class="heading-style-h2">Start With A Free Call</h2></div>
+        <div class="contact-form-card">
+          <form class="contact-form" data-contact-form data-email={CONTACT.email} data-subject={CONTACT.subject} novalidate>
+            <div class="contact-form-fields">
+              <div class="contact-form-row">
+                <div class="contact-form-field">
+                  <label class="contact-form-label" for="cf-name">Full name *</label><input class="contact-form-input" id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+                  <p class="contact-form-hint">Please tell us your name.</p>
+                </div>
+                <div class="contact-form-field">
+                  <label class="contact-form-label" for="cf-email">Email *</label><input class="contact-form-input" id="cf-email" name="email" type="email" placeholder="you@organisation.com" autocomplete="email" required />
+                  <p class="contact-form-hint">Please enter a valid email address.</p>
+                </div>
+              </div>
+              <div class="contact-form-row">
+                <div class="contact-form-field">
+                  <label class="contact-form-label" for="cf-org">Organisation</label><input class="contact-form-input" id="cf-org" name="organisation" type="text" placeholder="Tourism office, hotel, park…" autocomplete="organization" />
+                </div>
+                <div class="contact-form-field">
+                  <label class="contact-form-label" for="cf-type">You are a…</label><select class="contact-form-input" id="cf-type" name="type"><option value="">Choose one</option>{types.map(([value, text]) => <option value={value}>{text}</option>)}</select>
+                </div>
+              </div>
+              <div class="contact-form-row">
+                <div class="contact-form-field">
+                  <label class="contact-form-label" for="cf-service">Interested in</label><select class="contact-form-input" id="cf-service" name="service"><option value="">Not sure yet</option>{SERVICES.map(s => <option value={s.slug}>{s.name}</option>)}</select>
+                </div>
+                <div class="contact-form-field">
+                  <label class="contact-form-label" for="cf-plan">Plan</label><select class="contact-form-input" id="cf-plan" name="plan"><option value="">Not sure yet</option>{PLANS.map(p => <option value={p.slug}>{p.name} — {p.price} / month</option>)}</select>
+                </div>
+              </div>
+              <div class="contact-form-field">
+                <label class="contact-form-label" for="cf-message">How can we help? *</label><textarea class="contact-form-input contact-form-textarea" id="cf-message" name="message" placeholder="A few lines about your place and what you would like to change" required></textarea>
+                <p class="contact-form-hint">Please add a short message.</p>
+              </div>
+              <label class="contact-form-check"><input type="checkbox" name="newsletter" /><span>Send me the Re-THInK notes now and then (no spam).</span></label>
+            </div>
+            <div class="contact-form-submit-wrap"><button class="button contact-form-submit" type="submit"><span class="button-text-box"><span class="button-text" data-text="Send Message">Send Message</span></span><ArrowBox /></button></div>
+            <div class="contact-form-error" role="alert" hidden><p class="contact-form-error-text">Please check the highlighted fields and try again.</p></div>
+          </form>
+          <div class="contact-form-success" role="status" hidden>
+            <span class="contact-form-success-icon"><Icon name="check" /></span>
+            <h3 class="contact-form-success-title">Your message is ready to send</h3>
+            <p class="contact-form-success-text">Your email app has opened with your message to {CONTACT.email}. Press send there, and a Re-THInK adviser will reply within one working day. In the meantime, have a look at our <a href="/case-studies/">case studies</a>.</p>
+            <button class="button is-ghost contact-form-again" type="button"><span class="button-text-box"><span class="button-text" data-text="Edit the message">Edit the message</span></span><ArrowBox /></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+  <Testimonials />
+  <Faq />
 </Base>

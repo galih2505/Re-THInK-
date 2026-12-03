@@ -1,0 +1,11 @@
+---
+/** The two arrows that slide in a button or a "Read More" link. `mods`: e.g. `is-dark`, `is-outline`, `is-first`. */
+import Icon from './Icon.astro';
+
+interface Props {
+  mods?: string;
+}
+const {mods} = Astro.props;
+---
+
+<span class:list={['button-icon-box', mods]}><span class="button-arrow"><Icon name="arrowUpRight" /></span><span class="button-arrow is-arrow-next"><Icon name="arrowUpRight" /></span></span>

@@ -1,4 +1,31 @@
-# Site — Astro static
+# Re-THInK — tourism consulting website
+
+Website for **Re-THInK**: Responsible Tourism, Hospitality, Intelligent Technology and Knowledge.
+Built on the platform's Astro static template (the rest of this file); moved here from the
+earlier hand-built version (21 pages, same design).
+
+Where things are:
+
+| What | Where |
+| --- | --- |
+| Menu, footer, contact email and phone | `src/content/site.ts` |
+| Home page sections (order) | `src/pages/index.astro`, sections in `src/components/home/` |
+| Home page words and lists (partners, figures, challenges, testimonials, FAQ…) | `src/content/home.ts` |
+| Services (cards and one page each) | `src/content/services.ts` |
+| Case studies (cards and one page each) | `src/content/cases.ts` |
+| Pricing plans | `src/content/pricing.ts` |
+| About page lists (name, approach, values, team) | `src/content/about.ts` |
+| Blog posts | one Markdown file each in `src/content/blog/`; authors in `src/content/authors.ts` |
+| Drawn placeholder pictures | `src/lib/art/` (names in `palettes.ts`); photos still needed: `DAFTAR-FOTO.md` |
+| Styles (one file) and design system | `src/styles/global.css`, `DESIGN.md` |
+| Menus, sliders, tabs, FAQ, forms | `src/scripts/site.ts` |
+
+The contact and newsletter forms open the visitor's email app addressed to `CONTACT.email`
+(a static site cannot receive form posts).
+
+---
+
+## About the template: Astro static
 
 A fast, simple **website**: every page is built once into plain files and served from the edge.
 No server, no database, nothing to maintain.

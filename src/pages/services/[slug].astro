@@ -1,0 +1,108 @@
+---
+/** /services/<slug>/: one service in full. Words: SERVICES in src/content/services.ts. */
+import BackLink from '../../components/sections/BackLink.astro';
+import Cta from '../../components/sections/Cta.astro';
+import MoreCards from '../../components/sections/MoreCards.astro';
+import StatsBand from '../../components/sections/StatsBand.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import IconBox from '../../components/ui/IconBox.astro';
+import OutcomeDot from '../../components/ui/OutcomeDot.astro';
+import Scene from '../../components/ui/Scene.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import {SERVICES} from '../../content/services';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return SERVICES.map((service, index) => ({params: {slug: service.slug}, props: {index}}));
+}
+
+const {index} = Astro.props;
+const service = SERVICES[index];
+const others = SERVICES.flatMap((s, k) =>
+  k === index ? [] : [{href: `/services/${s.slug}/`, scene: s.scene, category: `Service 0${k + 1}`, title: s.name, cta: 'Explore Service'}]
+);
+const book = `/contact/?service=${service.slug}`;
+---
+
+<Base title={service.name} description={service.intro} light current="services">
+  <header class="detail-hero">
+    <div class="container">
+      <div class="detail-hero-inner">
+        <BackLink href="/services/" text="All Services" />
+        <div class="svc-single-card">
+          <div class="svc-single-main">
+            <div class="svc-single-content">
+              <IconBox icon={service.icon} tone={service.tone} size="medium" />
+              <div class="svc-single-heading">
+                <SectionLabel text={service.eyebrow} />
+                <h1 class="heading-style-h1 is-detail"><span>{service.lead}</span> <span class="page-hero-accent">{service.accent}</span></h1>
+                <p class="svc-single-text">{service.intro}</p>
+                <p class="svc-single-tags">{service.tags}</p>
+              </div>
+              <div class="svc-single-actions"><Button text="Book a Consultation" href={book} /><Button text="See Pricing" variant="ghost" href="/pricing/" /></div>
+            </div>
+            <div class="svc-single-outcomes">
+              <p class="svc-single-outcomes-title">What changes for you</p>
+              <ul class="svc-single-outcome-list">
+                {
+                  service.outcomes.map(outcome => (
+                    <li class="svc-single-outcome">
+                      <OutcomeDot />
+                      <span>{outcome}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+          <div class="svc-single-divider"></div>
+          <StatsBand items={service.stats} plain />
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="detail-media-section"><div class="container"><div class="detail-media"><Scene name={service.scene} class="detail-image" /></div></div></section>
+  <section class="detail-body">
+    <div class="container">
+      <div class="detail-layout">
+        <div class="rich-text">
+          <h2>Who it is for</h2>
+          <p>{service.who}</p>
+          <h2>How we work</h2>
+          {
+            service.steps.map((step, k) => (
+              <>
+                <h3>
+                  {k + 1}. {step.title}
+                </h3>
+                <p>{step.text}</p>
+              </>
+            ))
+          }
+          <h2>What you receive</h2>
+          <ul>{service.deliverables.map(item => <li>{item}</li>)}</ul>
+          <blockquote>Good tourism is not about fewer visitors or more visitors. It is about the right visitors, at the right time, leaving the place better.</blockquote>
+        </div>
+        <aside class="detail-side">
+          <p class="detail-side-label">{service.name}</p>
+          <h3 class="detail-side-title">Ready to start?</h3>
+          <p class="detail-side-text">Book a free 20-minute call. You will leave with one clear next step for your {service.slug === 'hospitality' ? 'property' : 'destination'}.</p>
+          <ul class="detail-side-list">
+            {
+              ['Free first call', 'One-page proposal within a week', 'Fixed price, no surprises'].map(item => (
+                <li>
+                  <Icon name="check" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <Button text="Book a Consultation" href={book} class="is-full" />
+        </aside>
+      </div>
+    </div>
+  </section>
+  <MoreCards heading="Explore Our Other Services" eyebrow="MORE SERVICES" allHref="/services/" allText="All Services" items={others} />
+  <Cta />
+</Base>

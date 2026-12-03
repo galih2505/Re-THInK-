@@ -1,0 +1,66 @@
+---
+/** /case-studies/<slug>/: one case study in full. Words: CASES in src/content/cases.ts. */
+import BackLink from '../../components/sections/BackLink.astro';
+import Cta from '../../components/sections/Cta.astro';
+import MoreCards from '../../components/sections/MoreCards.astro';
+import StatsBand from '../../components/sections/StatsBand.astro';
+import Portrait from '../../components/ui/Portrait.astro';
+import Scene from '../../components/ui/Scene.astro';
+import {CASES} from '../../content/cases';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return CASES.map((item, index) => ({params: {slug: item.slug}, props: {index}}));
+}
+
+const {index} = Astro.props;
+const item = CASES[index];
+const others = CASES.flatMap((c, k) =>
+  k === index ? [] : [{href: `/case-studies/${c.slug}/`, scene: c.scene, category: c.category, title: c.title, cta: 'Read Case Study'}]
+);
+// "OFF-SEASON VISITS" → "Off-season visits" in the results band.
+const results = item.results.map(r => ({label: r.label.charAt(0) + r.label.slice(1).toLowerCase(), value: r.value}));
+---
+
+<Base title={item.title} description={item.summary} light current="cases">
+  <header class="detail-hero">
+    <div class="container">
+      <div class="detail-hero-inner">
+        <BackLink href="/case-studies/" text="All Case Studies" />
+        <div class="case-detail-heading">
+          <p class="case-detail-category">{item.category}</p>
+          <h1 class="heading-style-h1 is-detail">{item.title}</h1>
+          <p class="case-detail-summary">{item.summary}</p>
+        </div>
+        <div class="detail-media"><Scene name={item.scene} class="detail-image" /></div>
+      </div>
+    </div>
+  </header>
+  <section class="case-detail-results"><div class="container"><StatsBand items={results} /></div></section>
+  <section class="detail-body">
+    <div class="container">
+      <div class="detail-layout">
+        <div class="rich-text">
+          <h2>The challenge</h2>
+          <p>{item.challenge}</p>
+          <h2>What we did</h2>
+          <ul>{item.actions.map(action => <li>{action}</li>)}</ul>
+          <h2>The result</h2>
+          <p>{item.result}</p>
+          <blockquote>{item.quote.replace(/"/g, '')}</blockquote>
+        </div>
+        <aside class="detail-side is-client">
+          <p class="detail-side-label">Client</p>
+          <div class="detail-client-media"><Portrait spec={item.client.portrait} /></div>
+          <p class="detail-quote">{item.quote}</p>
+          <div>
+            <p class="detail-client-name">{item.client.name}</p>
+            <p class="detail-client-role">{item.client.role}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <MoreCards heading="More Case Studies" eyebrow="KEEP READING" allHref="/case-studies/" allText="All Case Studies" items={others} />
+  <Cta />
+</Base>

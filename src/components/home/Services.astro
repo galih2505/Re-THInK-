@@ -1,0 +1,58 @@
+---
+/** "Our service": tabs on the left follow the four cards on the right (SERVICES in src/content/services.ts). */
+import {SERVICES} from '../../content/services';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import IconBox from '../ui/IconBox.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-inner">
+      <div class="services-sticky">
+        <div class="services-intro">
+          <div class="services-heading">
+            <SectionLabel text="OUR SERVICE" />
+            <h2 class="heading-style-h2">Expertise Where Your Destination Needs It Most</h2>
+            <p class="text-large">Each service works on its own, but they were designed to work together — one plan, one set of measures, one team guiding it.</p>
+          </div>
+          <div class="services-tabs">
+            {
+              SERVICES.map((service, i) => (
+                <a class:list={['services-tab', i === 0 && 'is-active']} href={`#service-${i + 1}`} data-service-tab={i}>
+                  <span>{service.tab}</span>
+                  <span class="services-tab-icon"><Icon name="arrowRight" /></span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+        <div class="services-buttons">
+          <Button text="Book a Consultation" />
+          <Button text="Explore All Service" variant="ghost" href="/services/" />
+        </div>
+      </div>
+      <div class="services-list">
+        {
+          SERVICES.map((service, i) => (
+            <a class="services-card" id={`service-${i + 1}`} href={`/services/${service.slug}/`} data-service-card={i}>
+              <Scene name={service.scene} class="services-card-image" />
+              <div class="services-card-panel">
+                <div class="services-card-content">
+                  <IconBox icon={service.icon} tone={service.tone} />
+                  <div class="services-card-text-wrapper">
+                    <h3 class="services-card-title">{service.name}</h3>
+                    <p class="services-card-text">{service.summary}</p>
+                  </div>
+                </div>
+                <p class="services-card-tag">{service.tags}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

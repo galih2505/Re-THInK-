@@ -1,0 +1,78 @@
+---
+/** /services/: the four services in rows, how we work, FAQ. Words: src/content/services.ts. */
+import Cta from '../../components/sections/Cta.astro';
+import Faq from '../../components/sections/Faq.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Button from '../../components/ui/Button.astro';
+import IconBox from '../../components/ui/IconBox.astro';
+import OutcomeDot from '../../components/ui/OutcomeDot.astro';
+import Scene from '../../components/ui/Scene.astro';
+import SectionLabel from '../../components/ui/SectionLabel.astro';
+import {PROCESS, SERVICES} from '../../content/services';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Services" description="Responsible tourism, hospitality, intelligent technology and knowledge services from Re-THInK." light current="services">
+  <PageHero
+    eyebrow="OUR SERVICES"
+    lead="Four Ways We Help Tourism"
+    accent="Do More Good"
+    text="Re-THInK stands for Responsible Tourism, Hospitality, Intelligent Technology and Knowledge. Each service works on its own, and together they make one plan."
+  >
+    <Fragment slot="actions"><Button text="Book a Consultation" /><Button text="See Pricing" variant="ghost" href="/pricing/" /></Fragment>
+  </PageHero>
+  <section class="svc-rows">
+    <div class="container">
+      <div class="svc-rows-inner">
+        {
+          SERVICES.map((service, i) => (
+            <article class:list={['svc-row', i % 2 && 'is-reverse']}>
+              <div class="svc-row-media"><Scene name={service.scene} class="svc-row-image" /></div>
+              <div class="svc-row-content">
+                <div class="svc-row-heading">
+                  <IconBox icon={service.icon} tone={service.tone} />
+                  <p class="svc-row-number">0{i + 1}</p>
+                  <h2 class="svc-row-title">{service.name}</h2>
+                  <p class="svc-row-text">{service.summary}</p>
+                  <p class="svc-row-tags">{service.tags}</p>
+                </div>
+                <ul class="svc-row-list">
+                  {service.outcomes.map(outcome => (
+                    <li class="svc-row-item">
+                      <OutcomeDot />
+                      <span>{outcome}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="svc-row-actions">
+                  <Button text="Explore Service" href={`/services/${service.slug}/`} />
+                  <Button text="Book a Consultation" variant="ghost" href={`/contact/?service=${service.slug}`} />
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="steps-section">
+    <div class="container">
+      <div class="steps-inner">
+        <div class="section-header"><SectionLabel text="HOW WE WORK" /><h2 class="heading-style-h2">From First Call To Lasting Change</h2></div>
+        <div class="steps-grid">
+          {
+            PROCESS.map(step => (
+              <div class="step-card">
+                <p class="step-number">{step.number}</p>
+                <h3 class="step-title">{step.title}</h3>
+                <p class="step-text">{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <Faq />
+  <Cta />
+</Base>

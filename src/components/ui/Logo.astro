@@ -1,0 +1,12 @@
+---
+/** The Re-THInK mark and name, linking home. */
+import {logoMark} from '../../lib/art/icons.mjs';
+import {SITE} from '../../content/site';
+
+interface Props {
+  class?: string;
+}
+const {class: extra} = Astro.props;
+---
+
+<a class:list={['brand', extra]} href="/" aria-label={`${SITE.name} home`}><span class="brand-mark" set:html={logoMark} /><span class="brand-text">{SITE.name}</span></a>

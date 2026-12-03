@@ -1,66 +1,37 @@
 ---
-/**
- * Home: sections from `src/content/site.ts`, and the three latest posts from
- * `src/content/blog/`. Fully static: no JavaScript of its own.
- */
-import PostCard from '../components/PostCard.astro';
-import {HOME} from '../content/site';
+/** The home page, top to bottom: each section is a component in src/components/. Reorder or drop freely. */
+import About from '../components/home/About.astro';
+import Blog from '../components/home/Blog.astro';
+import Cases from '../components/home/Cases.astro';
+import Challenges from '../components/home/Challenges.astro';
+import Featured from '../components/home/Featured.astro';
+import Hero from '../components/home/Hero.astro';
+import Impact from '../components/home/Impact.astro';
+import Services from '../components/home/Services.astro';
+import Value from '../components/home/Value.astro';
+import Why from '../components/home/Why.astro';
+import Cta from '../components/sections/Cta.astro';
+import Faq from '../components/sections/Faq.astro';
+import Logos from '../components/sections/Logos.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
 import Base from '../layouts/Base.astro';
-import {publishedPosts} from '../lib/posts';
-
-const latest = (await publishedPosts()).slice(0, 3);
 ---
 
-<Base>
-  <section class="hero">
-    <div class="wrap center">
-      <p class="eyebrow">{HOME.hero.eyebrow}</p>
-      <h1>{HOME.hero.title}</h1>
-      <p class="lede">{HOME.hero.body}</p>
-      <div class="actions">
-        <a class="button" href={HOME.hero.primary.href}>{HOME.hero.primary.label}</a>
-        <a class="button ghost" href={HOME.hero.secondary.href}>{HOME.hero.secondary.label}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="features-title">
-    <h2 id="features-title" class="center">{HOME.features.title}</h2>
-    <div class="grid grid-3">
-      {
-        HOME.features.items.map(feature => (
-          <div class="card">
-            <h3>{feature.title}</h3>
-            <p class="muted">{feature.body}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  {
-    latest.length > 0 && (
-      <section class="wrap section" aria-labelledby="latest-title">
-        <div class="section-head">
-          <h2 id="latest-title">Latest from the blog</h2>
-          <a href="/blog/">All posts →</a>
-        </div>
-        <div class="grid grid-3">
-          {latest.map(post => (
-            <PostCard post={post} />
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  <section class="wrap section">
-    <div class="card cta">
-      <div>
-        <h2>{HOME.cta.title}</h2>
-        <p class="muted">{HOME.cta.body}</p>
-      </div>
-      <a class="button" href="/contact/">Contact us</a>
-    </div>
-  </section>
+<Base title="Responsible Tourism Consulting">
+  <Hero />
+  <Logos />
+  <About />
+  <Impact />
+  <Services />
+  <Challenges />
+  <Value />
+  <Featured />
+  <Why />
+  <Testimonials />
+  <Pricing />
+  <Cases />
+  <Faq />
+  <Blog />
+  <Cta />
 </Base>

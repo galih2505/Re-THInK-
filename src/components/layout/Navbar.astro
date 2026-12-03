@@ -1,0 +1,75 @@
+---
+/** The top menu: drop-downs on wide screens, a panel on phones (behaviour: src/scripts/site.ts). Links: NAV_GROUPS in src/content/site.ts. */
+import {NAV_GROUPS, NAV_LINK, SITE} from '../../content/site';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+import Scene from '../ui/Scene.astro';
+---
+
+<nav class="navbar" id="navbar" aria-label="Main">
+  <div class="container">
+    <div class="navbar-inner">
+      <div class="navbar-bg"></div>
+      <Logo class="navbar-brand" />
+      <div class="navbar-menu">
+        {
+          NAV_GROUPS.map((group, i) => (
+            <div class="nav-dd" data-dd>
+              <button class="nav-dd-toggle" type="button" aria-expanded="false" aria-controls={`dd-${i}`}>
+                <span class="nav-dd-icon"><Icon name="chevronDown" /></span><span>{group.name}</span>
+              </button>
+              <div class="nav-dd-list" id={`dd-${i}`}>
+                <div class="nav-dd-card">
+                  <div class="nav-dd-main">
+                    <div class:list={['nav-dd-links', group.twoColumns && 'is-two-col']}>
+                      {group.links.map(link => (
+                        <a class:list={['nav-dd-link', group.twoColumns && 'is-compact']} href={link.href} data-astro-prefetch="viewport">
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                    <div class="nav-dd-media">
+                      <Scene name="nav" />
+                      <a class="nav-dd-pill" href="/about/">Explore {SITE.name}</a>
+                    </div>
+                  </div>
+                  <div class="nav-dd-footer"><span>{SITE.tagline}</span><span>© {new Date().getUTCFullYear()} All rights reserved</span></div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+        <a class="navbar-link" href={NAV_LINK.href} data-astro-prefetch="viewport">{NAV_LINK.label}</a>
+      </div>
+      <div class="navbar-actions">
+        <Button text="Let's Talk" class="is-nav" />
+        <button class="navbar-menu-button" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-panel" id="mobile-panel" hidden>
+        <div class="mobile-inner">
+          <div class="mobile-groups">
+            {
+              NAV_GROUPS.map(group => (
+                <div class="mobile-group">
+                  <p class="mobile-label">{group.name}</p>
+                  <div class:list={['mobile-row', group.twoColumns && 'is-pages']}>
+                    {group.links.map(link => (
+                      <a class:list={['mobile-item', group.twoColumns && 'is-sub']} href={link.href}>
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+          <Button text="Let's Talk" class="mobile-cta" />
+          <div class="nav-dd-footer"><span>{SITE.tagline}</span><span>© {new Date().getUTCFullYear()} All rights reserved</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

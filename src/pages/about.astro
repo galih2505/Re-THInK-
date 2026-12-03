@@ -1,23 +1,147 @@
 ---
+/** /about/: who Re-THInK is, what the name means, how we work, values and team. Lists: src/content/about.ts. */
+import Cta from '../components/sections/Cta.astro';
+import Faq from '../components/sections/Faq.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Button from '../components/ui/Button.astro';
+import IconBox from '../components/ui/IconBox.astro';
+import Portrait from '../components/ui/Portrait.astro';
+import Scene from '../components/ui/Scene.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import {APPROACH, LETTERS, TEAM, VALUES} from '../content/about';
+import {STATS} from '../content/home';
 import Base from '../layouts/Base.astro';
-import {ABOUT} from '../content/site';
 ---
 
-<Base title={ABOUT.title} description={ABOUT.lede}>
-  <article class="wrap narrow section">
-    <h1>{ABOUT.title}</h1>
-    <p class="lede">{ABOUT.lede}</p>
-    {
-      ABOUT.sections.map(section => (
-        <section class="prose-section">
-          <h2>{section.heading}</h2>
-          <p>{section.body}</p>
-        </section>
-      ))
-    }
-    <div class="actions">
-      <a class="button" href="/contact/">Get in touch</a>
-      <a class="button ghost" href="/blog/">Read the blog</a>
+<Base title="About" description="Re-THInK: Responsible Tourism, Hospitality, Intelligent Technology and Knowledge." light current="about">
+  <PageHero
+    eyebrow="ABOUT RE-THINK"
+    lead="We Help Tourism Give Back"
+    accent="More Than It Takes"
+    text="Re-THInK is a tourism consulting company. We combine responsible tourism, hospitality know-how, intelligent technology and shared knowledge to help places grow in ways their people are proud of."
+  >
+    <Fragment slot="actions"><Button text="Book a Consultation" /><Button text="Our Services" variant="ghost" href="/services/" /></Fragment>
+  </PageHero>
+  <section class="detail-media-section">
+    <div class="container">
+      <div class="detail-media is-wide">
+        <Scene name="hero" class="detail-image" />
+        <div class="about-page-badge"><p class="about-page-badge-number">120+</p><p class="about-page-badge-text">Destinations and properties supported</p></div>
+      </div>
     </div>
-  </article>
+  </section>
+  <section class="name-section" id="name">
+    <div class="container">
+      <div class="name-inner">
+        <div class="section-header">
+          <SectionLabel text="WHAT OUR NAME MEANS" />
+          <h2 class="heading-style-h2">Re-THInK Stands For Four Things We Do Every Day</h2>
+          <p class="text-large name-intro">The “Re” is a promise: to rethink how tourism works, so it serves the places it depends on.</p>
+        </div>
+        <div class="name-grid">
+          {
+            LETTERS.map(item => (
+              <div class="name-card">
+                <p class:list={['name-letter', item.tone && `is-${item.tone}`]}>{item.letter}</p>
+                <h3 class="name-title">{item.title}</h3>
+                <p class="name-text">{item.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="story-section">
+    <div class="container">
+      <div class="story-inner">
+        <div class="story-heading"><SectionLabel text="OUR STORY" /><h2 class="heading-style-h2">Why We Started Re-THInK</h2></div>
+        <div class="story-text">
+          <p class="text-large">We kept seeing the same thing: beautiful places struggling under the weight of their own success, and good tourism teams buried in reports that nobody used.</p>
+          <p>
+            Re-THInK was founded to close that gap. We bring together people who have run hotels, managed destinations, built data tools and taught in tourism schools. Our work is practical: short plans, simple tools and training that sticks.
+          </p>
+          <p>
+            We work with tourism offices, hotels and lodges, tour operators, parks and heritage sites — from small teams to regional authorities — and we measure our success by what stays behind when we leave.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="steps-section is-cream" id="approach">
+    <div class="container">
+      <div class="steps-inner">
+        <div class="section-header"><SectionLabel text="HOW WE WORK" /><h2 class="heading-style-h2">Four Steps, Repeated Until It Works</h2></div>
+        <div class="steps-grid">
+          {
+            APPROACH.map(step => (
+              <div class="step-card is-white">
+                <p class="step-number">{step.number}</p>
+                <h3 class="step-title">{step.title}</h3>
+                <p class="step-text">{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="about-stats-section">
+    <div class="container">
+      <div class="about-stats">
+        {
+          STATS.map(stat => (
+            <div class="about-stat">
+              <p class="about-stat-number">{stat.value}</p>
+              <p class="about-stat-title">{stat.title}</p>
+              <p class="about-stat-text">{stat.caption}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="values-section" id="values">
+    <div class="container">
+      <div class="values-inner">
+        <div class="section-header"><SectionLabel text="OUR VALUES" mods="is-light" /><h2 class="heading-style-h2 is-white">What We Will Always Stand For</h2></div>
+        <div class="values-grid">
+          {
+            VALUES.map(item => (
+              <div class="value-card">
+                <IconBox icon={item.icon} tone="mint" />
+                <h3 class="value-card-title">{item.title}</h3>
+                <p class="value-card-text">{item.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="team-section" id="team">
+    <div class="container">
+      <div class="team-inner">
+        <div class="more-header"><div class="more-heading"><SectionLabel text="OUR TEAM" /><h2 class="heading-style-h2">The People Behind Re-THInK</h2></div><Button text="Work With Us" /></div>
+        <div class="team-grid">
+          {
+            TEAM.map(member => (
+              <div class="team-card">
+                <div class="team-media"><Portrait spec={member.portrait} /></div>
+                <div class="team-text">
+                  <p class="team-name">{member.name}</p>
+                  <p class="team-role">{member.role}</p>
+                  <p class="team-focus">{member.focus}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <Testimonials />
+  <Faq />
+  <Cta />
 </Base>

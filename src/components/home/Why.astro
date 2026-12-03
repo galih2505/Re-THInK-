@@ -1,0 +1,43 @@
+---
+/** "Why choose us": four cards, one open at a time (WHY in src/content/home.ts). */
+import {WHY} from '../../content/home';
+import IconBox from '../ui/IconBox.astro';
+import RingIcon from '../ui/RingIcon.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="section-header">
+        <SectionLabel text="WHY CHOOSE US" />
+        <h2 class="heading-style-h2">Responsibility Is Valuable<br />When It Leads To Action</h2>
+      </div>
+      <div class="why-grid">
+        {
+          WHY.map((item, i) => (
+            <div class:list={['why-card', `is-stack-${i + 1}`, i === 0 && 'is-open']} data-why-card tabindex="0">
+              <IconBox icon={item.icon} tone={item.tone} size="large" />
+              <div class="why-card-body">
+                <h3 class="why-card-title">{item.title}</h3>
+                <div class="why-card-details">
+                  <div class="why-card-details-inner">
+                    <p class="why-card-text">{item.text}</p>
+                    <ul class="why-card-list">
+                      {item.points.map(point => (
+                        <li class="why-card-list-item">
+                          <RingIcon />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

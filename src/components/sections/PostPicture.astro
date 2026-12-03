@@ -1,0 +1,20 @@
+---
+/**
+ * A post's picture: its `cover` photo when the post has one (optimised by Cover.astro),
+ * else its drawn `scene`. Add a real photo to a post by giving it a `cover` in its front matter.
+ */
+import type {BlogPost} from '../../lib/posts';
+import Cover from '../Cover.astro';
+import Scene from '../ui/Scene.astro';
+
+interface Props {
+  post: BlogPost;
+  class: string;
+  sizes: string;
+  eager?: boolean;
+}
+const {post, class: className, sizes, eager = false} = Astro.props;
+const {cover, coverAlt, scene} = post.data;
+---
+
+{cover ? <Cover class={className} src={cover} alt={coverAlt} width={1200} height={800} sizes={sizes} eager={eager} /> : <Scene name={scene ?? 'blog1'} class={className} />}

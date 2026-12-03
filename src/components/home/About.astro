@@ -1,0 +1,46 @@
+---
+/** "About us": the headline with small pictures and the four pillars (PILLARS in src/content/home.ts). */
+import {PILLARS} from '../../content/home';
+import IconBox from '../ui/IconBox.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import SliderArrows from '../ui/SliderArrows.astro';
+---
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-header">
+        <SectionLabel text="ABOUT US" />
+        <h2 class="about-title">
+          <span class="about-title-line"><span>Re-THInK brings its tourism expertise</span><span class="about-title-image"><Scene name="pill1" /></span></span>
+          <span class="about-title-line"><span>together with digital tools</span><span class="about-title-image is-small"><Scene name="pill2" /></span><span>so places thrive</span></span>
+          <span class="about-title-line"><span>with</span><span class="about-title-image"><Scene name="pill3" /></span><span>care for people and the planet.</span></span>
+        </h2>
+      </div>
+      <div class="slider is-tab-carousel" data-slider="tab">
+        <div class="slider-mask about-grid">
+          {
+            PILLARS.map((pillar, i) => (
+              <div class="slider-slide">
+                <div class="about-card" data-about-card>
+                  <div class:list={['about-card-media', i === 0 && 'is-visible']}>
+                    <Scene name={pillar.scene} />
+                    <div class="about-card-overlay" />
+                  </div>
+                  <IconBox icon={pillar.icon} tone={pillar.tone} size="large" />
+                  <div class="about-card-heading">
+                    <p class="about-card-number">{pillar.number}</p>
+                    <h3 class="about-card-title">{pillar.title}</h3>
+                  </div>
+                  <p class="about-card-text">{pillar.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <SliderArrows position="is-center" />
+      </div>
+    </div>
+  </div>
+</section>

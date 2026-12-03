@@ -1,0 +1,43 @@
+---
+/** /pricing/: the plans, partners, what every plan includes, FAQ. Words: src/content/pricing.ts. */
+import Cta from '../components/sections/Cta.astro';
+import Faq from '../components/sections/Faq.astro';
+import Logos from '../components/sections/Logos.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import IconBox from '../components/ui/IconBox.astro';
+import SectionLabel from '../components/ui/SectionLabel.astro';
+import {INCLUDED} from '../content/pricing';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Pricing" description="Simple monthly plans for responsible tourism consulting." light current="pricing">
+  <PageHero
+    eyebrow="PRICING PLAN"
+    lead="Pick The Level Of Support"
+    accent="That Fits Your Place"
+    text="Three simple plans, from a focused first review to a full partnership. Not sure which one fits? Book a free call and we will tell you honestly."
+  />
+  <Pricing page />
+  <Logos />
+  <section class="included-section">
+    <div class="container">
+      <div class="included-inner">
+        <div class="section-header"><SectionLabel text="EVERY PLAN INCLUDES" /><h2 class="heading-style-h2">Straightforward From The Start</h2></div>
+        <div class="included-grid">
+          {
+            INCLUDED.map(item => (
+              <div class="included-card">
+                <IconBox icon={item.icon} tone={item.tone} />
+                <h3 class="included-title">{item.title}</h3>
+                <p class="included-text">{item.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+  <Faq />
+  <Cta />
+</Base>

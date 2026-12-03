@@ -1,0 +1,43 @@
+---
+/** "More services / more case studies": a few linked cards at the end of a detail page. */
+import ArrowBox from '../ui/ArrowBox.astro';
+import Button from '../ui/Button.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+interface Props {
+  heading: string;
+  eyebrow: string;
+  allHref: string;
+  allText: string;
+  items: {href: string; scene: string; category: string; title: string; cta?: string}[];
+}
+const {heading, eyebrow, allHref, allText, items} = Astro.props;
+---
+
+<section class="more-section">
+  <div class="container">
+    <div class="more-inner">
+      <div class="more-header">
+        <div class="more-heading"><SectionLabel text={eyebrow} /><h2 class="heading-style-h2">{heading}</h2></div>
+        <Button text={allText} href={allHref} variant="ghost" />
+      </div>
+      <div class:list={['more-list', items.length === 3 && 'is-three']}>
+        {
+          items.map(item => (
+            <a class="more-card" href={item.href}>
+              <div class="more-media"><Scene name={item.scene} class="more-image" /></div>
+              <div class="more-content">
+                <p class="more-category">{item.category}</p>
+                <h3 class="more-title">{item.title}</h3>
+                <span class="more-cta">
+                  {item.cta ?? 'Read More'} <ArrowBox mods="is-dark" />
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

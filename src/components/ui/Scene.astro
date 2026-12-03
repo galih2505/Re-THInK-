@@ -1,0 +1,15 @@
+---
+/** A drawn placeholder picture by palette name (src/lib/art/palettes.ts). Swap for a real photo later. */
+import {SCENES} from '../../lib/art/palettes';
+import {scene} from '../../lib/art/scenes.mjs';
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const {name, class: className} = Astro.props;
+const spec = SCENES[name];
+if (!spec) throw new Error(`Unknown scene "${name}"`);
+---
+
+<Fragment set:html={scene({...spec, className})} />

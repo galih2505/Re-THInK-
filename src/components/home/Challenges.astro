@@ -1,0 +1,48 @@
+---
+/** "Tourism challenges": a slider of the four problems (CHALLENGES in src/content/home.ts). */
+import {CHALLENGES} from '../../content/home';
+import IconBox from '../ui/IconBox.astro';
+import RingIcon from '../ui/RingIcon.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import SliderArrows from '../ui/SliderArrows.astro';
+---
+
+<section class="challenges" id="challenges">
+  <div class="challenges-inner">
+    <div class="container">
+      <div class="section-header">
+        <SectionLabel text="TOURISM CHALLENGES" />
+        <h2 class="heading-style-h2">The Challenges Holding<br />Your Destination Back</h2>
+      </div>
+    </div>
+    <div class="slider is-challenges" data-slider>
+      <div class="slider-mask">
+        {
+          CHALLENGES.map((item, i) => (
+            <div class="slider-slide">
+              <div class="challenges-card">
+                <div class="challenges-card-top">
+                  <IconBox icon={item.icon} tone={item.tone} size="medium" />
+                  <p class="challenges-card-number">/0{i + 1}</p>
+                </div>
+                <div class="challenges-card-body">
+                  <div class="challenges-card-text-wrapper">
+                    <h3 class="challenges-card-title">{item.title}</h3>
+                    <p class="challenges-card-text">{item.text}</p>
+                  </div>
+                  <div class="challenges-card-risk">
+                    <RingIcon />
+                    <p class="challenges-card-risk-text">
+                      Key Risk: <span class="challenges-card-risk-detail">{item.risks[0]} &amp; {item.risks[1]}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <SliderArrows position="is-center" prev="is-beige" />
+    </div>
+  </div>
+</section>

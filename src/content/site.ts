@@ -1,77 +1,144 @@
 /**
- * The site's own words: name, navigation, home, about and contact copy.
+ * The site's own words that every page shares: name, menu, footer and contact details.
  * Edit freely. Every string is plain text (rendered escaped).
  */
+import type {Link} from '../lib/types';
 
 export const SITE = {
-  name: 'My site',
-  /** One sentence: the home page's meta description and the footer line. */
-  description: 'A fast, simple website.',
-  /** `en`, `fr`, … : the page language (screen readers, search engines). */
+  name: 'Re-THInK',
+  /** One sentence: the home page's meta description and the default for every page. */
+  description:
+    'Re-THInK is a tourism consulting company for Responsible Tourism, Hospitality, Intelligent Technology and Knowledge.',
+  /** The line under the menus. */
+  tagline: 'Responsible Tourism Consulting',
+  /** `en`, `id`, … : the page language (screen readers, search engines). */
   lang: 'en',
   /**
    * The site's public address, for canonical URLs and social cards
-   * (`https://www.example.com`, no trailing slash). Leave empty until known.
+   * (`https://www.example.com`, no trailing slash). Leave empty until known: a Publish sets it.
    */
   url: '',
 };
 
-export interface NavItem {
-  label: string;
-  href: string;
+/** One drop-down of the top menu. `twoColumns` lays a long list out in two columns. */
+export interface NavGroup {
+  name: string;
+  twoColumns?: boolean;
+  links: Link[];
 }
 
-/** Top navigation: pages of THIS site only, plain links. */
-export const NAV: NavItem[] = [
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    name: 'Home',
+    links: [
+      {label: 'Overview', href: '/'},
+      {label: 'Our Impact', href: '/#impact'},
+      {label: 'Why Re-THInK', href: '/#why'},
+      {label: 'Client Stories', href: '/#testimonials'},
+    ],
+  },
+  {
+    name: 'About',
+    links: [
+      {label: 'About Re-THInK', href: '/about/'},
+      {label: 'What Our Name Means', href: '/about/#name'},
+      {label: 'How We Work', href: '/about/#approach'},
+      {label: 'Our Team', href: '/about/#team'},
+    ],
+  },
+  {
+    name: 'Service',
+    links: [
+      {label: 'All Services', href: '/services/'},
+      {label: 'Responsible Tourism', href: '/services/responsible-tourism/'},
+      {label: 'Hospitality', href: '/services/hospitality/'},
+      {label: 'Intelligent Technology', href: '/services/intelligent-technology/'},
+      {label: 'Knowledge & Training', href: '/services/knowledge-training/'},
+    ],
+  },
+  {
+    name: 'Pages',
+    twoColumns: true,
+    links: [
+      {label: 'Case Studies', href: '/case-studies/'},
+      {label: 'Pricing', href: '/pricing/'},
+      {label: 'Blog', href: '/blog/'},
+      {label: 'Contact', href: '/contact/'},
+      {label: 'Challenges', href: '/#challenges'},
+      {label: 'FAQ', href: '/#faq'},
+      {label: 'Our Team', href: '/about/#team'},
+      {label: 'Not Found', href: '/404.html'},
+    ],
+  },
+];
+
+/** The plain link after the drop-downs. */
+export const NAV_LINK: Link = {label: 'Blog', href: '/blog/'};
+
+/** The site's main pages, flat (for anything that needs a simple list). */
+export const NAV: Link[] = [
   {label: 'Home', href: '/'},
-  {label: 'Blog', href: '/blog/'},
   {label: 'About', href: '/about/'},
+  {label: 'Services', href: '/services/'},
+  {label: 'Case Studies', href: '/case-studies/'},
+  {label: 'Pricing', href: '/pricing/'},
+  {label: 'Blog', href: '/blog/'},
   {label: 'Contact', href: '/contact/'},
 ];
 
-/** The home page, top to bottom. Reorder or drop sections freely. */
-export const HOME = {
-  hero: {
-    eyebrow: 'Welcome',
-    title: 'A clear headline that says what you do',
-    body: 'One or two sentences on who this is for and why it matters. Replace this text with your own.',
-    primary: {label: 'Get in touch', href: '/contact/'},
-    secondary: {label: 'Read the blog', href: '/blog/'},
-  },
-  features: {
-    title: 'What you get',
-    items: [
-      {title: 'Fast', body: 'Every page is a prebuilt file, served from the edge in milliseconds.'},
-      {title: 'Simple', body: 'Plain pages, clear words, nothing in the way.'},
-      {title: 'Yours', body: 'Change any text in one file, or ask your AI agent to.'},
-    ],
-  },
-  cta: {
-    title: 'Ready to talk?',
-    body: 'Send us a message and we will get back to you within a day.',
-  },
-};
-
-export const ABOUT = {
-  title: 'About us',
-  lede: 'Who we are, and why we do this.',
-  sections: [
-    {heading: 'Our story', body: 'How it started and what drives you. Replace this text with your own story.'},
-    {heading: 'What we do', body: 'The services or products you offer, in plain words.'},
-    {heading: 'Who we work with', body: 'The people you help, and how you help them.'},
-  ],
-};
-
 export const CONTACT = {
-  title: 'Contact',
-  lede: 'Questions, ideas or a project in mind? We read every message.',
-  /** Shown as a mailto: link. Use an address you read. */
-  email: 'hello@example.com',
-  /** Prefilled subject for the email. */
-  subject: 'Hello from the website',
-  /**
-   * Optional: an https:// link to a form hosted elsewhere (a form service the
-   * owner uses). Empty = the email link only. A static site cannot receive posts.
-   */
-  formUrl: '',
+  /** Shown as a mailto: link; the contact form and the newsletter form open an email to it. */
+  email: 'hello@rethink-tourism.com',
+  /** Prefilled subject for an email from the contact form. */
+  subject: 'Consultation request from the website',
+  /** Empty = "Add your phone number" is shown until you add one. */
+  phone: '',
+  hours: 'Mon – Fri, 09:00 – 17:00',
+  where: 'Destinations worldwide',
+  location: 'Working with destinations worldwide',
+};
+
+export const FOOTER = {
+  brandText: 'Responsible Tourism, Hospitality, Intelligent Technology and Knowledge.',
+  about: 'Re-THInK advises tourism leaders on responsible, tech-ready growth.',
+  credit: 'Responsible Tourism, Hospitality, Intelligent Technology & Knowledge',
+  explore: [
+    {label: 'Home', href: '/'},
+    {label: 'About', href: '/about/'},
+    {label: 'Services', href: '/services/'},
+    {label: 'Case Studies', href: '/case-studies/'},
+    {label: 'Pricing', href: '/pricing/'},
+    {label: 'Blog', href: '/blog/'},
+    {label: 'Contact', href: '/contact/'},
+    {label: 'Our Team', href: '/about/#team'},
+    {label: 'Impact', href: '/#impact'},
+    {label: 'Challenges', href: '/#challenges'},
+  ] as Link[],
+  more: [
+    {label: 'Why Re-THInK', href: '/#why'},
+    {label: 'FAQ', href: '/#faq'},
+    {label: 'Client Stories', href: '/#testimonials'},
+    {label: 'Book A Call', href: '/contact/'},
+    {label: 'Newsletter', href: '#footer'},
+    {label: 'Back To Top', href: '#top'},
+  ] as Link[],
+  services: [
+    {label: 'Responsible Tourism', href: '/services/responsible-tourism/'},
+    {label: 'Hospitality', href: '/services/hospitality/'},
+    {label: 'Intelligent Tech', href: '/services/intelligent-technology/'},
+    {label: 'Knowledge', href: '/services/knowledge-training/'},
+    {label: 'Destination Scan', href: '/pricing/'},
+    {label: 'Growth Partnership', href: '/pricing/'},
+    {label: 'Enterprise Advisory', href: '/pricing/'},
+    {label: 'Case Studies', href: '/case-studies/'},
+    {label: 'Training', href: '/services/knowledge-training/'},
+    {label: 'Consultation', href: '/contact/'},
+  ] as Link[],
+  /** Replace with Re-THInK's own profile addresses. */
+  social: [
+    {label: 'LinkedIn', href: 'https://www.linkedin.com'},
+    {label: 'Instagram', href: 'https://www.instagram.com'},
+    {label: 'X (Twitter)', href: 'https://x.com'},
+    {label: 'YouTube', href: 'https://www.youtube.com'},
+  ] as Link[],
 };

@@ -1,0 +1,11 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  href: string;
+  text: string;
+}
+const {href, text} = Astro.props;
+---
+
+<a class="back-link" href={href}><span class="back-link-icon"><Icon name="arrowLeft" /></span><span class="back-link-text">{text}</span></a>
