@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Re-THInK
-description: Visual identity of the Re-THInK website (updated 2026-12-03, matches the built site) — Responsible Tourism, Hospitality, Intelligent Technology and Knowledge. A calm, editorial consulting site in deep forest greens, warm cream and a fresh leaf accent.
+description: Visual identity of the Re-THInK website (updated 2026-12-03, matches the built site) — Regenerative Tourism, Hospitality, Intelligent Technology and Knowledge. A calm, editorial consulting site in deep forest greens, warm cream and a fresh leaf accent.
 colors:
   primary: "#98ffa1"
   secondary: "#224032"
@@ -407,14 +407,14 @@ The palette comes from a forest at dusk: deep greens, warm paper and one bright 
 - **Paragraph (#555e6b):** Body text and section labels on light backgrounds. `paragraph-light` (#aaafb5) is only for struck-through old prices (decorative); form placeholders use `placeholder-text` (#707071) so they stay readable.
 - **Cream (#f4f0ec):** The warm "paper" surface for cards and alternate sections (Why choose us, Testimonials, related posts, form card).
 - **Deep (#112522), Forest (#1f322f), Pine (#223e3a):** The dark layer. `deep` for full dark sections (Impact, Case studies, Values), `forest` for the hero and CTA backgrounds, `pine` for cards sitting on cream or deep.
-- **Tints — Lilac (#ead3fc), Mint (#a4f7d2), Sand (#eeeaea), Ice (#e5ebf6):** Only for icon boxes, tag pills and small badges, to tell four items apart (they map to the four pillars: Responsible Tourism, Hospitality, Intelligent Technology, Knowledge).
+- **Tints — Lilac (#ead3fc), Mint (#a4f7d2), Sand (#eeeaea), Ice (#e5ebf6):** Only for icon boxes, tag pills and small badges, to tell four items apart (they map to the four pillars: Regenerative Tourism, Hospitality, Intelligent Technology, Knowledge).
 - **Stroke (#dbdbdb):** 1px dividers and card outlines on light surfaces. On dark surfaces use white at 15% opacity (`#ffffff26`).
 - **White-muted (#d2d7d6):** Secondary text on dark sections.
 - **Error (#b3261e):** Form validation messages and invalid field borders only.
 
 ## Typography
 
-- **Headlines — Libre Caslon Text, regular (400):** Always regular weight, tight letter-spacing (-0.02em for the hero, -0.03em elsewhere) and `text-wrap: balance`. Headings use Title Case. One or two words per heading may be set in *italic* and coloured `primary` (on dark) — the brand's signature gesture (e.g. "Toward Responsible *Tourism Futures*").
+- **Headlines — Libre Caslon Text, regular (400):** Always regular weight, tight letter-spacing (-0.02em for the hero, -0.03em elsewhere) and `text-wrap: balance`. Headings use Title Case. One or two words per heading may be set in *italic* and coloured `primary` (on dark) — the brand's signature gesture (e.g. "Toward Regenerative *Tourism Futures*").
 - **Rendering:** Text uses the browser's default rendering. Don't force thin font smoothing (`-webkit-font-smoothing: antialiased`); it makes the serif headlines look too light compared with the intended design.
 - **Body — Inter Tight, 400:** 16px at 1.46 line height; 18px (`body-lg`) for intros and lead paragraphs. Long-form articles use 18px at 1.6.
 - **Labels — Inter Tight:** Section labels are 14px UPPERCASE in `paragraph` colour (e.g. "OUR SERVICE"), sitting 24px above the heading. Buttons and names use weight 500.
@@ -468,7 +468,7 @@ Motion is smooth and unhurried, matching the calm brand. Nothing bounces.
 
 - **Tone of voice:** Practical, warm and honest. Speak like an experienced adviser on a site visit — short sentences, real examples, no jargon or hype. Avoid exclamation marks except in a thank-you message.
 - **Capitalization:** Headings and buttons in Title Case ("Book a Consultation", "Explore All Service"); section labels in UPPERCASE; body text in sentence case.
-- **Terminology:** "Destination", "place", "visitors", "residents", "local people", "partners". Write the brand as "Re-THInK" exactly (capital R, T, H, I, K; lowercase n). The four pillars are always "Responsible Tourism", "Hospitality", "Intelligent Technology" and "Knowledge".
+- **Terminology:** "Destination", "place", "visitors", "residents", "local people", "partners". Write the brand as "Re-THInK" exactly (capital R, T, H, I, K; lowercase n). The four pillars are always "Regenerative Tourism", "Hospitality", "Intelligent Technology" and "Knowledge".
 - **Button labels:** Verb + outcome: "Book a Consultation", "Read More About Us", "Explore Service", "Get Started", "Send Message". "Let's Talk" is reserved for the navigation bar.
 - **Empty, loading and error states:** Errors say what to fix in plain words ("Please enter a valid email address."). Success states thank the person and say what happens next ("A Re-THInK adviser will reply within one working day.").
 - **Numbers, dates and units:** Dates as "March 12, 2026"; prices as "$1,299 USD / month"; percentages without a space ("34%"); multipliers with the × sign ("2.1×").

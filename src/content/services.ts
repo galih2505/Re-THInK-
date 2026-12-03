@@ -25,18 +25,18 @@ export const SERVICES: {
   deliverables: string[];
 }[] = [
   {
-    slug: "responsible-tourism",
-    tab: "Responsible tourism",
-    name: "Responsible Tourism Strategy",
+    slug: "regenerative-tourism",
+    tab: "Regenerative tourism",
+    name: "Regenerative Tourism Strategy",
     summary: "A clear plan for welcoming more visitors without losing what makes your place special.",
     tags: "STRATEGY · BALANCE · POLICY · DIRECTION",
     icon: "flower",
     tone: "lilac",
     scene: "svc1",
-    eyebrow: "RESPONSIBLE TOURISM",
+    eyebrow: "REGENERATIVE TOURISM",
     lead: "Grow Visitor Numbers Without",
     accent: "Losing What Makes You Special",
-    intro: "A clear, shared plan for welcoming visitors in a way that protects nature, respects culture and keeps more value in local hands.",
+    intro: "A clear, shared plan for welcoming visitors in a way that restores nature, respects culture and keeps more value in local hands.",
     outcomes: [
       "Balanced visitor flows across the year",
       "A plan your stakeholders actually share",
@@ -78,7 +78,7 @@ export const SERVICES: {
     ],
     deliverables: [
       "Destination impact baseline",
-      "Responsible tourism strategy (short and practical)",
+      "Regenerative tourism strategy (short and practical)",
       "Visitor management plan for busy sites",
       "Local benefit and supplier programme",
       "Monthly progress dashboard"
@@ -216,7 +216,7 @@ export const SERVICES: {
     eyebrow: "KNOWLEDGE & TRAINING",
     lead: "Teams That Keep Improving",
     accent: "Long After We Leave",
-    intro: "Workshops, research and playbooks that build lasting skills in responsible tourism, hospitality and digital practice.",
+    intro: "Workshops, research and playbooks that build lasting skills in regenerative tourism, hospitality and digital practice.",
     outcomes: [
       "Confident teams with shared language",
       "Playbooks for the work you repeat",

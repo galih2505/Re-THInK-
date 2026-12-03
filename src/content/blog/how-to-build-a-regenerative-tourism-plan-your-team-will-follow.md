@@ -1,5 +1,5 @@
 ---
-title: "How to build a responsible tourism plan your team will follow"
+title: "How to build a regenerative tourism plan your team will follow"
 description: "Most destination plans are written once and opened twice. The ones that change a place are short, owned and reviewed on a rhythm everyone keeps."
 publishedAt: 2026-03-12
 author: "Re-THInK Editorial Team"

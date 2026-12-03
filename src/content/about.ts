@@ -4,8 +4,8 @@ import type {Portrait, Tone} from '../lib/types';
 export const LETTERS: {letter: string; title: string; text: string; tone?: Tone}[] = [
   {
     letter: "R·T",
-    title: "Responsible Tourism",
-    text: "Tourism that protects nature and culture, shares its benefits fairly and earns the welcome of the people who live there.",
+    title: "Regenerative Tourism",
+    text: "Tourism that leaves nature, culture and communities better than it found them, shares its benefits fairly and earns the welcome of the people who live there.",
     tone: "lilac"
   },
   {
@@ -78,7 +78,7 @@ export const TEAM: {name: string; role: string; focus: string; portrait: Portrai
   {
     name: "Team member name",
     role: "Founder & Principal Consultant",
-    focus: "Responsible tourism strategy",
+    focus: "Regenerative tourism strategy",
     portrait: {
       bg: "#cfc8bc",
       skin: "#c99a7a",

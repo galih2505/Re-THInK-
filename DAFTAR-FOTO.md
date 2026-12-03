@@ -10,7 +10,7 @@ Gunakan hanya foto milik sendiri, foto berlisensi, atau foto klien yang sudah me
 |---|---|---|---|---|
 | 1 | Hero halaman utama | 1 | Lebar, 2800×1800 px | Destinasi alam (sawah, pantai, perbukitan) dengan tim/konsultan berdiskusi; nuansa hijau, agak gelap agar teks putih terbaca |
 | 2 | Gambar kecil di kalimat "Tentang Kami" | 3 | Lebar memanjang, 600×200 px | Garis pantai, sawah terasering, desa wisata |
-| 3 | Kartu 4 pilar (muncul saat kartu disorot) | 4 | Tegak, 620×680 px | Responsible Tourism (alam/budaya), Hospitality (pelayanan tamu), Teknologi (dashboard/tablet), Knowledge (pelatihan/workshop) |
+| 3 | Kartu 4 pilar (muncul saat kartu disorot) | 4 | Tegak, 620×680 px | Regenerative Tourism (alam/budaya), Hospitality (pelayanan tamu), Teknologi (dashboard/tablet), Knowledge (pelatihan/workshop) |
 | 4 | Kartu layanan (dipakai juga di halaman Layanan & detailnya) | 4 | Lebar, 1320×1050 px | Sama dengan 4 pilar, tetapi suasana kerja nyata: diskusi dengan pemangku kepentingan, staf hotel, analisis data, kelas pelatihan |
 | 5 | Sampul video "Value Proposition" | 1 | Sangat lebar, 2600×1120 px | Tim bekerja di lapangan atau rapat; (opsional: video profil singkat) |
 | 6 | Bagian "Featured Service" (3 tab) | 3 | Hampir persegi, 1100×1040 px | Pemetaan dampak wisata, rapat mitra, perencanaan aksi |

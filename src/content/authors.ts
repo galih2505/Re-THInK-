@@ -3,7 +3,7 @@ import type {Portrait} from '../lib/types';
 
 export const AUTHORS: Record<string, {role: string; portrait: Portrait}> = {
   "Re-THInK Editorial Team": {
-    role: "Responsible tourism advisers",
+    role: "Regenerative tourism advisers",
     portrait: {
       bg: "#cfc8bc",
       skin: "#c99a7a",

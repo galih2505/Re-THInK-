@@ -43,8 +43,8 @@ export const PARTNERS: {name: string; icon: string}[] = [
 export const PILLARS: {number: string; title: string; text: string; icon: string; tone?: Tone; scene: string}[] = [
   {
     number: "01",
-    title: "Responsible Tourism",
-    text: "We help places protect nature and culture so visitors and residents both benefit.",
+    title: "Regenerative Tourism",
+    text: "We help places restore nature and culture so visitors and residents both benefit.",
     icon: "coil",
     scene: "aboutCard"
   },

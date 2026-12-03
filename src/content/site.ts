@@ -8,9 +8,9 @@ export const SITE = {
   name: 'Re-THInK',
   /** One sentence: the home page's meta description and the default for every page. */
   description:
-    'Re-THInK is a tourism consulting company for Responsible Tourism, Hospitality, Intelligent Technology and Knowledge.',
+    'Re-THInK is a tourism consulting company for Regenerative Tourism, Hospitality, Intelligent Technology and Knowledge.',
   /** The line under the menus. */
-  tagline: 'Responsible Tourism Consulting',
+  tagline: 'Regenerative Tourism Consulting',
   /** `en`, `id`, … : the page language (screen readers, search engines). */
   lang: 'en',
   /**
@@ -50,7 +50,7 @@ export const NAV_GROUPS: NavGroup[] = [
     name: 'Service',
     links: [
       {label: 'All Services', href: '/services/'},
-      {label: 'Responsible Tourism', href: '/services/responsible-tourism/'},
+      {label: 'Regenerative Tourism', href: '/services/regenerative-tourism/'},
       {label: 'Hospitality', href: '/services/hospitality/'},
       {label: 'Intelligent Technology', href: '/services/intelligent-technology/'},
       {label: 'Knowledge & Training', href: '/services/knowledge-training/'},
@@ -99,9 +99,9 @@ export const CONTACT = {
 };
 
 export const FOOTER = {
-  brandText: 'Responsible Tourism, Hospitality, Intelligent Technology and Knowledge.',
-  about: 'Re-THInK advises tourism leaders on responsible, tech-ready growth.',
-  credit: 'Responsible Tourism, Hospitality, Intelligent Technology & Knowledge',
+  brandText: 'Regenerative Tourism, Hospitality, Intelligent Technology and Knowledge.',
+  about: 'Re-THInK advises tourism leaders on regenerative, tech-ready growth.',
+  credit: 'Regenerative Tourism, Hospitality, Intelligent Technology & Knowledge',
   explore: [
     {label: 'Home', href: '/'},
     {label: 'About', href: '/about/'},
@@ -123,7 +123,7 @@ export const FOOTER = {
     {label: 'Back To Top', href: '#top'},
   ] as Link[],
   services: [
-    {label: 'Responsible Tourism', href: '/services/responsible-tourism/'},
+    {label: 'Regenerative Tourism', href: '/services/regenerative-tourism/'},
     {label: 'Hospitality', href: '/services/hospitality/'},
     {label: 'Intelligent Tech', href: '/services/intelligent-technology/'},
     {label: 'Knowledge', href: '/services/knowledge-training/'},

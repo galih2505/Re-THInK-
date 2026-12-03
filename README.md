@@ -1,6 +1,6 @@
 # Re-THInK — tourism consulting website
 
-Website for **Re-THInK**: Responsible Tourism, Hospitality, Intelligent Technology and Knowledge.
+Website for **Re-THInK**: Regenerative Tourism, Hospitality, Intelligent Technology and Knowledge.
 Built on the platform's Astro static template (the rest of this file); moved here from the
 earlier hand-built version (21 pages, same design).
 

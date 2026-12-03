@@ -19,7 +19,7 @@ Hotels and tour operators can set simple targets for local food, crafts and serv
 
 Many village guides lose bookings simply because they are hard to find online. A shared booking page can change that in weeks.
 
-> Responsible tourism is measured in the village, not in the arrivals hall.
+> Regenerative tourism is measured in the village, not in the arrivals hall.
 
 ## Train and pay local guides fairly
 

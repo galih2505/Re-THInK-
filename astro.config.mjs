@@ -25,6 +25,11 @@ export default defineConfig({
   prefetch: {prefetchAll: true, defaultStrategy: 'hover'},
   // Directory URLs (`/about/`) with trailing slashes, as a static host serves them.
   trailingSlash: 'ignore',
+  // Old addresses from before "Responsible" became "Regenerative" (2026-12-04).
+  redirects: {
+    '/services/responsible-tourism': '/services/regenerative-tourism/',
+    '/blog/how-to-build-a-responsible-tourism-plan-your-team-will-follow': '/blog/how-to-build-a-regenerative-tourism-plan-your-team-will-follow/',
+  },
   build: {
     format: 'directory',
     // CSS ships as files (`/_astro/*.css`, allowed by `style-src 'self'`), NEVER

@@ -25,7 +25,7 @@ export const PLANS: {
     items: [
       "Tourism Impact Review",
       "Stakeholder Strategy Workshop",
-      "90-Day Responsible Plan",
+      "90-Day Regenerative Plan",
       "4 Coaching Sessions / Month",
       "Monthly Progress Review",
       "Email Support Between Calls"
