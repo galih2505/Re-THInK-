@@ -1,6 +1,9 @@
 /** The three plans (home and Pricing pages, the contact form's plan list) and what every plan includes. */
 import type {Tone} from '../lib/types';
+import {optionalText, slug, text, textList, validate, z} from '../lib/validate';
+import plans from './data/plans.json';
 
+/** Edited in src/content/data/plans.json (or the CMS). `slug` is what the contact form's plan list sends. */
 export const PLANS: {
   slug: string;
   name: string;
@@ -14,71 +17,26 @@ export const PLANS: {
   statLabel: string;
   pill: string;
   scene: string;
-}[] = [
-  {
-    slug: "destination-scan",
-    name: "Destination Scan",
-    text: "A focused review for hotels, operators and small destinations that need clear priorities before they invest more.",
-    price: "$1,299",
-    oldPrice: "$1,500",
-    save: "SAVE 13%",
-    items: [
-      "Tourism Impact Review",
-      "Stakeholder Strategy Workshop",
-      "90-Day Regenerative Plan",
-      "4 Coaching Sessions / Month",
-      "Monthly Progress Review",
-      "Email Support Between Calls"
-    ],
-    duration: "Completed in 6–8 weeks",
-    stat: "4",
-    statLabel: "Sessions / Month",
-    pill: "ESSENTIAL FOUNDATION",
-    scene: "pricing"
-  },
-  {
-    slug: "growth-partnership",
-    name: "Growth Partnership",
-    text: "Ongoing guidance for growing destinations and hotel groups ready to put data and new practices to work.",
-    price: "$2,499",
-    oldPrice: "$2,900",
-    save: "SAVE 14%",
-    items: [
-      "Everything In Destination Scan",
-      "Visitor Data Dashboard Setup",
-      "Quarterly Impact Report",
-      "8 Coaching Sessions / Month",
-      "Team Training Programme",
-      "Priority Support"
-    ],
-    duration: "Runs for 6 months",
-    stat: "8",
-    statLabel: "Sessions / Month",
-    pill: "MOST CHOSEN",
-    scene: "pricing2"
-  },
-  {
-    slug: "enterprise-advisory",
-    name: "Enterprise Advisory",
-    text: "A full partnership for regions, park authorities and large operators leading change across many sites.",
-    price: "$4,800",
-    oldPrice: "$5,500",
-    save: "SAVE 13%",
-    items: [
-      "Everything In Growth Partnership",
-      "Regional Tourism Strategy",
-      "Smart Tourism Platform Plan",
-      "12 Advisory Sessions / Month",
-      "Leadership Knowledge Labs",
-      "Dedicated Senior Advisor"
-    ],
-    duration: "Tailored 12-month programme",
-    stat: "12",
-    statLabel: "Sessions / Month",
-    pill: "FULL PARTNERSHIP",
-    scene: "pricing3"
-  }
-];
+}[] = validate(
+  'plans.json',
+  z.array(
+    z.object({
+      slug,
+      name: text,
+      text: optionalText,
+      price: text,
+      oldPrice: optionalText,
+      save: optionalText,
+      items: textList,
+      duration: optionalText,
+      stat: optionalText,
+      statLabel: optionalText,
+      pill: optionalText,
+      scene: text,
+    })
+  ),
+  plans
+);
 
 export const INCLUDED: {icon: string; tone?: Tone; title: string; text: string}[] = [
   {

@@ -1,0 +1,297 @@
+# Pages CMS (https://pagescms.org): the site's admin forms. Sign in there with GitHub and open
+# this repository. Every save is a commit to GitHub; the site changes after Sync + Publish in
+# EzyStudio. Field names match the site's data files, so keep `name:` values as they are.
+
+media:
+  - name: blog
+    label: Gambar blog
+    input: src/assets/blog
+    output: ../../assets/blog
+    categories: [image]
+    rename: safe
+  - name: people
+    label: Foto orang
+    input: src/assets/people
+    output: /src/assets/people
+    categories: [image]
+    rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  # ------------------------------------------------------------------ blog
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    create:
+      label: Artikel baru
+    view:
+      fields: [title, publishedAt, category, draft]
+      sort: [publishedAt]
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+        description: Maksimal 120 karakter. Nama file (alamat artikel) dibuat dari judul ini saat artikel dibuat.
+      - name: description
+        label: Ringkasan
+        type: text
+        required: true
+        description: 1–2 kalimat (maks. 200 karakter). Tampil di kartu artikel dan di hasil Google.
+      - name: publishedAt
+        label: Tanggal terbit
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedAt
+        label: Tanggal diperbarui (opsional)
+        type: date
+        default: ''
+        options:
+          format: yyyy-MM-dd
+      - name: author
+        label: Penulis
+        type: string
+        default: Re-THInK Editorial Team
+        description: Nama yang sama persis dengan salah satu "Penulis blog" agar foto dan perannya tampil.
+      - name: category
+        label: Kategori (label di kartu)
+        type: string
+        required: true
+        description: Contoh Strategy, Technology, Knowledge, Hospitality, Community.
+      - name: tone
+        label: Warna label kategori
+        type: select
+        options:
+          placeholder: Hijau (bawaan)
+          values: [lilac, mint, sand, ice]
+      - name: tags
+        label: Tag
+        type: string
+        list: true
+        description: Huruf kecil, mis. strategy. Setiap tag punya halaman /blog/tags/<tag>/.
+      - name: cover
+        label: Foto sampul (opsional)
+        type: image
+        options:
+          media: blog
+        description: Minimal 1200×630 px. Jika kosong, gambar ilustrasi di bawah yang dipakai.
+      - name: coverAlt
+        label: Teks alternatif foto sampul
+        type: string
+        description: Apa yang terlihat di foto, untuk pembaca layar.
+      - name: scene
+        label: Gambar ilustrasi (jika tanpa foto sampul)
+        type: select
+        options:
+          values: [blog1, blog2, blog3, blog4, blog5, blog6, hero, value, featured, featured2, featured3, cta, case1, case2, case3, svc1, svc2, svc3, svc4]
+      - name: draft
+        label: Draf (belum tayang)
+        type: boolean
+        default: false
+      - name: body
+        label: Isi artikel
+        type: rich-text
+        options:
+          media: blog
+
+  # ------------------------------------------------------------------ services
+  - name: services
+    label: Layanan
+    type: file
+    path: src/content/data/services.json
+    list: true
+    fields:
+      - name: slug
+        label: Alamat halaman (slug)
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Huruf kecil, angka dan tanda hubung saja, mis. regenerative-tourism
+        description: Halaman layanan ada di /services/<slug>/. Mengubahnya mengubah alamat halaman.
+      - {name: name, label: Nama layanan, type: string, required: true}
+      - {name: tab, label: Nama pendek (tab di beranda), type: string, required: true}
+      - {name: summary, label: Ringkasan (kartu), type: text, required: true}
+      - {name: tags, label: Kata kunci (dipisah ·), type: string}
+      - name: icon
+        label: Ikon
+        type: select
+        options:
+          values: [leaf, globe, compass, chip, book, coil, chain, badge, rings, venn3, venn4, flower, chevrons, grid3d, spiral, knot, nest, lens, ascend, stack, bars, wave, mountain]
+      - name: tone
+        label: Warna ikon
+        type: select
+        options:
+          placeholder: Hijau (bawaan)
+          values: [lilac, mint, sand, ice]
+      - name: scene
+        label: Gambar ilustrasi
+        type: select
+        options:
+          values: [svc1, svc2, svc3, svc4, hero, value, featured, featured2, featured3, cta, case1, case2, case3]
+      - {name: eyebrow, label: Label kecil di atas judul halaman, type: string}
+      - {name: lead, label: Judul halaman (bagian biasa), type: string, required: true}
+      - {name: accent, label: Judul halaman (bagian miring), type: string, required: true}
+      - {name: intro, label: Paragraf pembuka, type: text, required: true}
+      - {name: outcomes, label: Yang berubah untuk klien, type: string, list: true}
+      - name: stats
+        label: Angka singkat
+        type: object
+        list: true
+        fields:
+          - {name: label, label: Label, type: string}
+          - {name: value, label: Nilai, type: string}
+      - {name: who, label: Untuk siapa, type: text}
+      - name: steps
+        label: Langkah kerja
+        type: object
+        list: true
+        fields:
+          - {name: title, label: Judul langkah, type: string}
+          - {name: text, label: Penjelasan, type: text}
+      - {name: deliverables, label: Yang diterima klien, type: string, list: true}
+
+  # ------------------------------------------------------------------ case studies
+  - name: cases
+    label: Studi kasus
+    type: file
+    path: src/content/data/cases.json
+    list: true
+    fields:
+      - name: slug
+        label: Alamat halaman (slug)
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Huruf kecil, angka dan tanda hubung saja
+        description: Halamannya ada di /case-studies/<slug>/.
+      - {name: category, label: Kategori, type: string, required: true}
+      - {name: title, label: Judul, type: string, required: true}
+      - {name: excerpt, label: Ringkasan satu baris (kartu), type: text, required: true}
+      - name: client
+        label: Klien
+        type: object
+        fields:
+          - {name: name, label: Nama, type: string}
+          - {name: role, label: Jabatan, type: string}
+      - name: results
+        label: Hasil (angka)
+        type: object
+        list: true
+        fields:
+          - {name: label, label: Label, type: string}
+          - {name: value, label: Nilai, type: string}
+      - name: scene
+        label: Gambar ilustrasi
+        type: select
+        options:
+          values: [case1, case2, case3, svc1, svc2, svc3, svc4, hero, value, featured, featured2, featured3, cta]
+      - {name: summary, label: Paragraf pembuka, type: text}
+      - {name: quote, label: Kutipan klien, type: text}
+      - {name: challenge, label: Tantangan, type: text}
+      - {name: actions, label: Apa yang kami lakukan, type: string, list: true}
+      - {name: result, label: Hasil (paragraf), type: text}
+
+  # ------------------------------------------------------------------ pricing
+  - name: plans
+    label: Paket harga
+    type: file
+    path: src/content/data/plans.json
+    list: true
+    fields:
+      - {name: slug, label: Kode paket, type: string, required: true, description: 'Dipakai daftar paket di formulir kontak, mis. growth-partnership.'}
+      - {name: name, label: Nama paket, type: string, required: true}
+      - {name: text, label: Penjelasan, type: text}
+      - {name: price, label: Harga per bulan, type: string, description: 'Mis. $1,299'}
+      - {name: oldPrice, label: Harga coret, type: string}
+      - {name: save, label: Label hemat, type: string, description: Mis. SAVE 13%}
+      - {name: items, label: Isi paket, type: string, list: true}
+      - {name: duration, label: Durasi, type: string}
+      - {name: stat, label: Angka di gambar, type: string}
+      - {name: statLabel, label: Keterangan angka, type: string}
+      - {name: pill, label: Label kecil di gambar, type: string}
+      - name: scene
+        label: Gambar ilustrasi
+        type: select
+        options:
+          values: [pricing, pricing2, pricing3, hero, value, featured, featured2, featured3, cta]
+
+  # ------------------------------------------------------------------ people
+  - name: team
+    label: Tim
+    type: file
+    path: src/content/data/team.json
+    list: true
+    fields:
+      - {name: name, label: Nama, type: string, required: true}
+      - {name: role, label: Jabatan, type: string}
+      - {name: focus, label: Bidang keahlian, type: string}
+      - name: photo
+        label: Foto (opsional, potret 600×720 px atau lebih)
+        type: image
+        options:
+          media: people
+        description: Jika kosong, gambar ilustrasi wajah yang tampil.
+
+  - name: authors
+    label: Penulis blog
+    type: file
+    path: src/content/data/authors.json
+    list: true
+    fields:
+      - {name: name, label: Nama, type: string, required: true}
+      - {name: role, label: Peran, type: string}
+      - name: photo
+        label: Foto (opsional)
+        type: image
+        options:
+          media: people
+
+  - name: testimonials
+    label: Testimoni
+    type: file
+    path: src/content/data/testimonials.json
+    list: true
+    fields:
+      - {name: quote, label: Kutipan, type: text, required: true}
+      - {name: name, label: Nama, type: string, required: true}
+      - {name: role, label: Jabatan, type: string}
+      - {name: stat, label: Angka, type: string}
+      - {name: statLabel, label: Keterangan angka, type: string}
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/content/data/faq.json
+    list: true
+    fields:
+      - {name: question, label: Pertanyaan, type: string, required: true}
+      - {name: answer, label: Jawaban, type: text, required: true}
+
+  # ------------------------------------------------------------------ contact
+  - name: contact
+    label: Kontak & media sosial
+    type: file
+    path: src/content/data/contact.json
+    fields:
+      - {name: email, label: Email, type: string, required: true, description: Formulir kontak dan newsletter mengirim ke alamat ini.}
+      - {name: subject, label: Subjek email dari formulir kontak, type: string}
+      - {name: phone, label: Telepon, type: string, description: 'Kosongkan untuk menampilkan "Add your phone number".'}
+      - {name: hours, label: Jam kerja, type: string}
+      - {name: where, label: Wilayah kerja (halaman Kontak), type: string}
+      - {name: location, label: Lokasi (footer), type: string}
+      - name: social
+        label: Media sosial
+        type: object
+        list: true
+        fields:
+          - {name: label, label: Nama, type: string}
+          - {name: href, label: Alamat (https://…), type: string}

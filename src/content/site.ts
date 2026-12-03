@@ -3,6 +3,8 @@
  * Edit freely. Every string is plain text (rendered escaped).
  */
 import type {Link} from '../lib/types';
+import {optionalText, text, validate, z} from '../lib/validate';
+import contactData from './data/contact.json';
 
 export const SITE = {
   name: 'Re-THInK',
@@ -86,17 +88,25 @@ export const NAV: Link[] = [
   {label: 'Contact', href: '/contact/'},
 ];
 
-export const CONTACT = {
-  /** Shown as a mailto: link; the contact form and the newsletter form open an email to it. */
-  email: 'hello@rethink-tourism.com',
-  /** Prefilled subject for an email from the contact form. */
-  subject: 'Consultation request from the website',
-  /** Empty = "Add your phone number" is shown until you add one. */
-  phone: '',
-  hours: 'Mon – Fri, 09:00 – 17:00',
-  where: 'Destinations worldwide',
-  location: 'Working with destinations worldwide',
-};
+/**
+ * Email, phone, hours and social profiles: edited in src/content/data/contact.json (or the CMS).
+ * `email` is shown as a mailto: link; the contact form opens an email to it.
+ * An empty `phone` shows "Add your phone number" until one is added.
+ */
+const {social, ...contact} = validate(
+  'contact.json',
+  z.object({
+    email: z.string().email(),
+    subject: optionalText,
+    phone: optionalText,
+    hours: optionalText,
+    where: optionalText,
+    location: optionalText,
+    social: z.preprocess(v => v ?? [], z.array(z.object({label: text, href: z.string().url().startsWith('https://')}))),
+  }),
+  contactData
+);
+export const CONTACT = contact;
 
 export const FOOTER = {
   brandText: 'Regenerative Tourism, Hospitality, Intelligent Technology and Knowledge.',
@@ -134,11 +144,6 @@ export const FOOTER = {
     {label: 'Training', href: '/services/knowledge-training/'},
     {label: 'Consultation', href: '/contact/'},
   ] as Link[],
-  /** Replace with Re-THInK's own profile addresses. */
-  social: [
-    {label: 'LinkedIn', href: 'https://www.linkedin.com'},
-    {label: 'Instagram', href: 'https://www.instagram.com'},
-    {label: 'X (Twitter)', href: 'https://x.com'},
-    {label: 'YouTube', href: 'https://www.youtube.com'},
-  ] as Link[],
+  /** Edited with the contact details (src/content/data/contact.json). */
+  social: social as Link[],
 };

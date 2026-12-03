@@ -1,0 +1,23 @@
+[
+  {
+    "quote": "\"Re-THInK gave our tourism office the structure we were missing. Visitor data, a 90-day plan and honest feedback turned a crowded year into our most balanced season.\"",
+    "name": "Ayu Pertiwi",
+    "role": "Head of Tourism – Lembah Hijau Regency",
+    "stat": "42% ↑",
+    "statLabel": "Local spending retained"
+  },
+  {
+    "quote": "\"Their training changed how our team works. We waste less, guests notice the difference, and our staff now own the sustainability plan instead of waiting for me.\"",
+    "name": "Daniel Hart",
+    "role": "General Manager – Coral Bay Lodge",
+    "stat": "35% ↓",
+    "statLabel": "Energy use per guest night"
+  },
+  {
+    "quote": "\"The dashboard they built finally gave us one view of visitor flows. We now spread arrivals across the year instead of fighting every peak season.\"",
+    "name": "Maria Santos",
+    "role": "Director – Serra Alta Parks",
+    "stat": "28% ↑",
+    "statLabel": "Off-season arrivals"
+  }
+]

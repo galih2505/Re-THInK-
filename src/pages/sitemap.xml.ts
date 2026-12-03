@@ -2,6 +2,8 @@ import type {APIRoute} from 'astro';
 
 import {postHref, publishedPosts, tagHref, tagsOf} from '../lib/posts';
 import {absoluteUrl} from '../lib/site-url';
+import {CASES} from '../content/cases';
+import {SERVICES} from '../content/services';
 
 /**
  * `/sitemap.xml`, built with the site: every page in `src/pages/` (found
@@ -26,6 +28,9 @@ export const GET: APIRoute = async () => {
   const posts = await publishedPosts();
   const entries: {path: string; lastmod?: Date}[] = [
     ...pagePaths.map(path => ({path})),
+    // One page per service and per case study ([slug].astro pages are not in the glob above).
+    ...SERVICES.map(service => ({path: `/services/${service.slug}/`})),
+    ...CASES.map(item => ({path: `/case-studies/${item.slug}/`})),
     ...posts.map(post => ({path: postHref(post), lastmod: post.data.updatedAt ?? post.data.publishedAt})),
     ...tagsOf(posts).map(tag => ({path: tagHref(tag.label)})),
   ];

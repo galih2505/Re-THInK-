@@ -1,5 +1,8 @@
 /** The About page's lists (src/pages/about.astro). Team names are still to be filled in. */
+import {portraitFor} from '../lib/art/portraits';
 import type {Portrait, Tone} from '../lib/types';
+import {optionalText, text, validate, z} from '../lib/validate';
+import team from './data/team.json';
 
 export const LETTERS: {letter: string; title: string; text: string; tone?: Tone}[] = [
   {
@@ -74,51 +77,13 @@ export const VALUES: {icon: string; title: string; text: string}[] = [
   }
 ];
 
-export const TEAM: {name: string; role: string; focus: string; portrait: Portrait}[] = [
-  {
-    name: "Team member name",
-    role: "Founder & Principal Consultant",
-    focus: "Regenerative tourism strategy",
-    portrait: {
-      bg: "#cfc8bc",
-      skin: "#c99a7a",
-      hair: "#2b1d15",
-      top: "#224032",
-      long: true
-    }
-  },
-  {
-    name: "Team member name",
-    role: "Hospitality Lead",
-    focus: "Guest experience & operations",
-    portrait: {
-      bg: "#c9cfc8",
-      skin: "#d4a685",
-      hair: "#3a2a1e",
-      top: "#8a6f5a"
-    }
-  },
-  {
-    name: "Team member name",
-    role: "Technology Lead",
-    focus: "Data, dashboards & digital tools",
-    portrait: {
-      bg: "#d3cbc0",
-      skin: "#b98566",
-      hair: "#1f1712",
-      top: "#3f5244"
-    }
-  },
-  {
-    name: "Team member name",
-    role: "Knowledge Lead",
-    focus: "Training & research",
-    portrait: {
-      bg: "#c8ccc4",
-      skin: "#e0b597",
-      hair: "#5a3e2a",
-      top: "#b8a387",
-      long: true
-    }
-  }
-];
+/** Edited in src/content/data/team.json (or the CMS). A `photo` replaces the drawn portrait. */
+export const TEAM: {name: string; role: string; focus: string; photo?: string; portrait: Portrait}[] = validate(
+  'team.json',
+  z.array(z.object({name: text, role: optionalText, focus: optionalText, photo: optionalText})),
+  team
+).map((m, i) => ({
+  ...m,
+  photo: m.photo || undefined,
+  portrait: portraitFor.team(i),
+}));

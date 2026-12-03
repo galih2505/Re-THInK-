@@ -8,17 +8,29 @@ Where things are:
 
 | What | Where |
 | --- | --- |
-| Menu, footer, contact email and phone | `src/content/site.ts` |
+| Menu and footer links | `src/content/site.ts` |
+| Contact email, phone, hours, social profiles | `src/content/data/contact.json` (CMS: "Kontak & media sosial") |
 | Home page sections (order) | `src/pages/index.astro`, sections in `src/components/home/` |
-| Home page words and lists (partners, figures, challenges, testimonials, FAQ…) | `src/content/home.ts` |
-| Services (cards and one page each) | `src/content/services.ts` |
-| Case studies (cards and one page each) | `src/content/cases.ts` |
-| Pricing plans | `src/content/pricing.ts` |
-| About page lists (name, approach, values, team) | `src/content/about.ts` |
-| Blog posts | one Markdown file each in `src/content/blog/`; authors in `src/content/authors.ts` |
+| Home page words and lists (partners, figures, challenges…) | `src/content/home.ts` |
+| Testimonials, FAQ | `src/content/data/testimonials.json`, `faq.json` (CMS) |
+| Services (cards and one page each) | `src/content/data/services.json` (CMS: "Layanan") |
+| Case studies (cards and one page each) | `src/content/data/cases.json` (CMS: "Studi kasus") |
+| Pricing plans | `src/content/data/plans.json` (CMS: "Paket harga") |
+| Team, blog authors (with optional photos) | `src/content/data/team.json`, `authors.json` (CMS); photos in `src/assets/people/` |
+| About page lists (name, approach, values) | `src/content/about.ts` |
+| Blog posts | one Markdown file each in `src/content/blog/` (CMS: "Blog"); pictures in `src/assets/blog/` |
 | Drawn placeholder pictures | `src/lib/art/` (names in `palettes.ts`); photos still needed: `DAFTAR-FOTO.md` |
 | Styles (one file) and design system | `src/styles/global.css`, `DESIGN.md` |
 | Menus, sliders, tabs, FAQ, forms | `src/scripts/site.ts` |
+
+## Admin forms (Pages CMS)
+
+`.pages.yml` gives the site admin forms in [Pages CMS](https://pagescms.org): sign in with the
+GitHub account, open this repository, and edit the blog, services, case studies, plans, team,
+authors, testimonials, FAQ and contact details. Every save is a commit to GitHub; the site changes
+after **Sync** then **Publish** in the EzyStudio editor. Each data file is checked at build
+(`src/lib/validate.ts`), so a wrong field stops the build with the file and field named instead of
+publishing a broken page.
 
 The contact and newsletter forms open the visitor's email app addressed to `CONTACT.email`
 (a static site cannot receive form posts).

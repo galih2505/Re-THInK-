@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Team member name",
+    "role": "Founder & Principal Consultant",
+    "focus": "Regenerative tourism strategy",
+    "photo": ""
+  },
+  {
+    "name": "Team member name",
+    "role": "Hospitality Lead",
+    "focus": "Guest experience & operations",
+    "photo": ""
+  },
+  {
+    "name": "Team member name",
+    "role": "Technology Lead",
+    "focus": "Data, dashboards & digital tools",
+    "photo": ""
+  },
+  {
+    "name": "Team member name",
+    "role": "Knowledge Lead",
+    "focus": "Training & research",
+    "photo": ""
+  }
+]

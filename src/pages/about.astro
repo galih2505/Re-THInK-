@@ -6,7 +6,7 @@ import PageHero from '../components/sections/PageHero.astro';
 import Testimonials from '../components/sections/Testimonials.astro';
 import Button from '../components/ui/Button.astro';
 import IconBox from '../components/ui/IconBox.astro';
-import Portrait from '../components/ui/Portrait.astro';
+import Person from '../components/ui/Person.astro';
 import Scene from '../components/ui/Scene.astro';
 import SectionLabel from '../components/ui/SectionLabel.astro';
 import {APPROACH, LETTERS, TEAM, VALUES} from '../content/about';
@@ -128,7 +128,7 @@ import Base from '../layouts/Base.astro';
           {
             TEAM.map(member => (
               <div class="team-card">
-                <div class="team-media"><Portrait spec={member.portrait} /></div>
+                <div class="team-media"><Person photo={member.photo} portrait={member.portrait} alt={member.name} /></div>
                 <div class="team-text">
                   <p class="team-name">{member.name}</p>
                   <p class="team-role">{member.role}</p>

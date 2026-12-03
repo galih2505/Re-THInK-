@@ -6,7 +6,7 @@ import BackLink from '../../components/sections/BackLink.astro';
 import BlogCard from '../../components/sections/BlogCard.astro';
 import Cta from '../../components/sections/Cta.astro';
 import Button from '../../components/ui/Button.astro';
-import Portrait from '../../components/ui/Portrait.astro';
+import Person from '../../components/ui/Person.astro';
 import PostPicture from '../../components/sections/PostPicture.astro';
 import SectionLabel from '../../components/ui/SectionLabel.astro';
 import {AUTHORS} from '../../content/authors';
@@ -62,7 +62,7 @@ const jsonLd = postJsonLd({
             <p class="post-hero-excerpt">{data.description}</p>
           </div>
           <div class="post-author">
-            {author && <div class="post-author-media"><Portrait spec={author.portrait} /></div>}
+            {author && <div class="post-author-media"><Person photo={author.photo} portrait={author.portrait} alt={data.author ?? ''} /></div>}
             <div>
               {data.author && <p class="post-author-name">{data.author}</p>}
               {author && <p class="post-author-role">{author.role}</p>}

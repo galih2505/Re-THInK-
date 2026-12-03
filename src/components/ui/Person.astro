@@ -1,0 +1,23 @@
+---
+/**
+ * A person's picture: their photo when one was added (in src/assets/people/, from the CMS:
+ * the value is `/src/assets/people/<file>`), optimised at build; else the drawn portrait.
+ */
+import type {ImageMetadata} from 'astro';
+import {Picture} from 'astro:assets';
+
+import type {Portrait as PortraitSpec} from '../../lib/types';
+import Portrait from './Portrait.astro';
+
+interface Props {
+  photo?: string;
+  portrait: PortraitSpec;
+  alt: string;
+}
+const {photo, portrait, alt} = Astro.props;
+const photos = import.meta.glob<{default: ImageMetadata}>('/src/assets/people/*.{jpg,jpeg,png,webp,avif}', {eager: true});
+const image = photo ? photos[photo]?.default : undefined;
+if (photo && !image) throw new Error(`Photo not found: ${photo} (expected in src/assets/people/)`);
+---
+
+{image ? <Picture class="person-photo" src={image} alt={alt} width={600} height={720} formats={['avif', 'webp']} loading="lazy" decoding="async" /> : <Portrait spec={portrait} />}

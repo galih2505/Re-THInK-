@@ -3,7 +3,11 @@
  * Edit freely: every string is plain text. `scene` names a drawn picture (src/lib/art/palettes.ts),
  * `icon` a line icon (src/lib/art/icons.mjs), `tone` the colour of an icon's tile.
  */
+import {portraitFor} from '../lib/art/portraits';
 import type {Portrait, Tone} from '../lib/types';
+import faq from './data/faq.json';
+import testimonials from './data/testimonials.json';
+import {optionalText, text, validate, z} from '../lib/validate';
 
 export const PARTNERS: {name: string; icon: string}[] = [
   {
@@ -215,72 +219,12 @@ export const WHY: {icon: string; tone?: Tone; title: string; text: string; point
   }
 ];
 
-export const TESTIMONIALS: {quote: string; name: string; role: string; stat: string; statLabel: string; portrait: Portrait}[] = [
-  {
-    quote: "\"Re-THInK gave our tourism office the structure we were missing. Visitor data, a 90-day plan and honest feedback turned a crowded year into our most balanced season.\"",
-    name: "Ayu Pertiwi",
-    role: "Head of Tourism – Lembah Hijau Regency",
-    stat: "42% ↑",
-    statLabel: "Local spending retained",
-    portrait: {
-      bg: "#46413c",
-      skin: "#8f6349",
-      hair: "#2b1d15",
-      top: "#b8a387",
-      long: true,
-      seed: 0
-    }
-  },
-  {
-    quote: "\"Their training changed how our team works. We waste less, guests notice the difference, and our staff now own the sustainability plan instead of waiting for me.\"",
-    name: "Daniel Hart",
-    role: "General Manager – Coral Bay Lodge",
-    stat: "35% ↓",
-    statLabel: "Energy use per guest night",
-    portrait: {
-      bg: "#44403b",
-      skin: "#8a6248",
-      hair: "#3a2a1e",
-      top: "#2c3029",
-      seed: 0
-    }
-  },
-  {
-    quote: "\"The dashboard they built finally gave us one view of visitor flows. We now spread arrivals across the year instead of fighting every peak season.\"",
-    name: "Maria Santos",
-    role: "Director – Serra Alta Parks",
-    stat: "28% ↑",
-    statLabel: "Off-season arrivals",
-    portrait: {
-      bg: "#47443f",
-      skin: "#b98566",
-      hair: "#1f1712",
-      top: "#8a6f5a",
-      long: true,
-      seed: 0
-    }
-  }
-];
+/** Edited in src/content/data/testimonials.json (or the CMS). */
+export const TESTIMONIALS: {quote: string; name: string; role: string; stat: string; statLabel: string; portrait: Portrait}[] = validate(
+  'testimonials.json',
+  z.array(z.object({quote: text, name: text, role: optionalText, stat: optionalText, statLabel: optionalText})),
+  testimonials
+).map((t, i) => ({...t, portrait: portraitFor.testimonial(i)}));
 
-export const FAQS: {question: string; answer: string}[] = [
-  {
-    question: "How fast can we get started?",
-    answer: "Most partners start within two weeks of the first call. The first week goes to learning about your destination before any work begins."
-  },
-  {
-    question: "Do you work with our team or replace them?",
-    answer: "We work alongside your team. We bring the plan, the tools and the structure; your people keep ownership of the work."
-  },
-  {
-    question: "What kinds of organisations do you work with?",
-    answer: "Tourism offices, hotels and resorts, tour operators, parks and heritage sites — from teams of 10 to regional authorities."
-  },
-  {
-    question: "What if the plan needs to change halfway?",
-    answer: "Plans change. We review progress every month and adjust priorities together, without restarting the project."
-  },
-  {
-    question: "Do you offer month-to-month contracts?",
-    answer: "Yes. After the first 90-day phase, every engagement runs month to month with 30 days of notice."
-  }
-];
+/** Edited in src/content/data/faq.json (or the CMS). */
+export const FAQS: {question: string; answer: string}[] = validate('faq.json', z.array(z.object({question: text, answer: text})), faq);
