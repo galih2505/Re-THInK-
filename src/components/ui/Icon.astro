@@ -1,0 +1,13 @@
+---
+/** A line icon from src/lib/art/icons.mjs, by name (`icon` set or `ui` set). Our own SVG, never outside content. */
+import {icon, ui} from '../../lib/art/icons.mjs';
+
+interface Props {
+  name: string;
+}
+const {name} = Astro.props;
+const svg = (icon as Record<string, string>)[name] ?? (ui as Record<string, string>)[name];
+if (!svg) throw new Error(`Unknown icon "${name}"`);
+---
+
+<Fragment set:html={svg} />

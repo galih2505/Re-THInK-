@@ -1,0 +1,30 @@
+---
+/** "Value proposition": a picture with a play button and a short promise. */
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section class="value" id="value">
+  <div class="container">
+    <div class="value-inner">
+      <div class="value-media" data-video-box>
+        <Scene name="value" class="value-image" />
+        <div class="value-motion" aria-hidden="true"></div>
+        <div class="value-overlay"></div>
+        <button class="value-play" type="button" aria-pressed="false" aria-label="Play film"><Icon name="play" /></button>
+      </div>
+      <div class="value-content">
+        <div class="value-heading">
+          <SectionLabel text="VALUE PROPOSITION" />
+          <h2 class="value-title">Clarity For Today's Tourism. Confidence<br />For What's Next.</h2>
+        </div>
+        <div class="value-text-wrapper">
+          <p class="text-large">Our team combines responsible tourism expertise, hospitality know-how and smart technology to help destinations make better decisions and move forward with confidence.</p>
+          <Button text="Learn About Us" iconFirst href="/about/" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

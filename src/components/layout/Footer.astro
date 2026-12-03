@@ -1,0 +1,83 @@
+---
+/** The footer: newsletter, link columns and contact details. Words and links: FOOTER and CONTACT in src/content/site.ts. */
+import {CONTACT, FOOTER, SITE} from '../../content/site';
+import Icon from '../ui/Icon.astro';
+import Logo from '../ui/Logo.astro';
+
+const mailto = `mailto:${CONTACT.email}`;
+---
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <Logo class="is-dark" />
+          <p class="footer-brand-text">{FOOTER.brandText}</p>
+        </div>
+        <form class="footer-newsletter" data-newsletter data-email={CONTACT.email} novalidate>
+          <label class="footer-newsletter-title" for="email">Stay Connected With Our Latest Updates!</label>
+          <div class="footer-newsletter-form">
+            <input class="footer-newsletter-input" id="email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required />
+            <button class="footer-newsletter-button" type="submit">Subscribe</button>
+          </div>
+          <p class="footer-newsletter-message is-success" role="status">Almost there: send the email that just opened and we will add you to the {SITE.name} notes.</p>
+          <p class="footer-newsletter-message is-error" role="alert">That didn't go through. Check your email address and try again.</p>
+        </form>
+      </div>
+      <div class="footer-links-area">
+        <div class="footer-half is-left">
+          <div class="footer-columns">
+            <div class="footer-column">
+              <p class="footer-title">EXPLORE</p>
+              <div class="footer-link-grid">{FOOTER.explore.map(link => <a class="footer-link" href={link.href}>{link.label}</a>)}</div>
+            </div>
+            <div class="footer-column">
+              <p class="footer-title">MORE</p>
+              <div class="footer-link-list">{FOOTER.more.map(link => <a class="footer-link" href={link.href}>{link.label}</a>)}</div>
+            </div>
+          </div>
+          <div class="footer-contact">
+            <p class="footer-title is-dark">CONTACT</p>
+            <div class="footer-contact-grid">
+              <p class="footer-contact-item"><span class="footer-contact-label">Email: </span><a class="footer-contact-link" href={mailto}>{CONTACT.email}</a></p>
+              <p class="footer-contact-item">
+                <span class="footer-contact-label">Phone: </span>{
+                  CONTACT.phone ? (
+                    <a class="footer-contact-link" href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>
+                  ) : (
+                    <a class="footer-contact-link" href="/contact/">Add your phone number</a>
+                  )
+                }
+              </p>
+              <p class="footer-contact-item"><span class="footer-contact-label">Location: </span>{CONTACT.location}</p>
+              <p class="footer-contact-item">{FOOTER.about}</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-half is-right">
+          <div class="footer-columns is-right">
+            <div class="footer-column">
+              <p class="footer-title">SERVICES</p>
+              <div class="footer-link-grid">{FOOTER.services.map(link => <a class="footer-link" href={link.href}>{link.label}</a>)}</div>
+            </div>
+            <div class="footer-column">
+              <p class="footer-title">SOCIAL</p>
+              <div class="footer-link-list">
+                {FOOTER.social.map(link => <a class="footer-link is-social" href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="container">
+      <div class="footer-bar-inner">
+        <p class="footer-credit">© Copyright - <a class="footer-credit-link" href="/">{SITE.name}</a> | {FOOTER.credit}</p>
+        <a class="footer-back-top" href="#top"><span class="footer-back-top-icon"><Icon name="arrowUp" /></span>BACK TO TOP</a>
+      </div>
+    </div>
+  </div>
+</footer>

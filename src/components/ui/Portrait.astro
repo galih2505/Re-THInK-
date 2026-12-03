@@ -1,0 +1,13 @@
+---
+/** A drawn portrait placeholder (src/lib/art/scenes.mjs). Swap for a real photo later. */
+import {portrait} from '../../lib/art/scenes.mjs';
+import type {Portrait} from '../../lib/types';
+
+interface Props {
+  spec: Portrait;
+  class?: string;
+}
+const {spec, class: className} = Astro.props;
+---
+
+<Fragment set:html={portrait({...spec, className})} />

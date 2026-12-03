@@ -1,0 +1,45 @@
+---
+/** "Featured service": three steps as tabs, each with its picture (FEATURED in src/content/home.ts). */
+import {FEATURED} from '../../content/home';
+import Button from '../ui/Button.astro';
+import IconBox from '../ui/IconBox.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section class="featured" id="featured">
+  <div class="container">
+    <div class="featured-inner">
+      <div class="section-header">
+        <SectionLabel text="FEATURED SERVICE" />
+        <h2 class="heading-style-h2">A Clearer Path From Ambition<br />To Responsible Practice</h2>
+      </div>
+      <div class="featured-body" data-tabs>
+        <div class="featured-menu" role="tablist">
+          {
+            FEATURED.map((item, i) => (
+              <button class:list={['featured-item', i === 0 && 'is-open']} type="button" role="tab" aria-selected={String(i === 0)} data-tab={i}>
+                <span class="featured-item-heading">
+                  <IconBox icon={item.icon} tone={item.tone} />
+                  <span class="featured-item-title">{item.title}</span>
+                </span>
+                <span class="featured-item-text"><span>{item.text}</span></span>
+              </button>
+            ))
+          }
+        </div>
+        <div class="featured-tab-content">
+          {
+            FEATURED.map((item, i) => (
+              <div class:list={['featured-media', i === 0 && 'is-active']} data-pane={i}>
+                <Scene name={item.scene} class="featured-image" />
+                <div class="featured-overlay" />
+              </div>
+            ))
+          }
+        </div>
+        <div class="featured-action"><Button text="Explore Responsible Advisory" href="/services/responsible-tourism/" /></div>
+      </div>
+    </div>
+  </div>
+</section>

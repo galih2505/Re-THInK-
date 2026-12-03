@@ -1,0 +1,14 @@
+---
+/** An icon on a coloured tile. */
+import type {Tone} from '../../lib/types';
+import Icon from './Icon.astro';
+
+interface Props {
+  icon: string;
+  tone?: Tone;
+  size?: 'large' | 'medium';
+}
+const {icon, tone, size} = Astro.props;
+---
+
+<div class:list={['icon-box', size && `is-${size}`, tone && `is-${tone}`]}><Icon name={icon} /></div>

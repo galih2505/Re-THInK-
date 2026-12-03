@@ -1,0 +1,23 @@
+---
+/** The moving row of partner names (PARTNERS in src/content/home.ts); the list repeats so it can loop. */
+import {PARTNERS} from '../../content/home';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="logos" aria-label="Partners">
+  <div class="logos-track">
+    {
+      [0, 1].map(copy => (
+        <div class="logos-list" aria-hidden={copy ? 'true' : undefined}>
+          {PARTNERS.map(p => (
+            <div class="logos-item">
+              <span class="logos-icon"><Icon name={p.icon} /></span>
+              <span>{p.name}</span>
+            </div>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="logos-fade is-left"></div><div class="logos-fade is-right"></div>
+</section>

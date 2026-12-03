@@ -1,0 +1,28 @@
+---
+/** "Ready To Build A Tourism Plan…": the call to action at the end of most pages. */
+import Button from '../ui/Button.astro';
+import Portrait from '../ui/Portrait.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section class="cta" id="contact">
+  <Scene name="cta" class="cta-image" />
+  <div class="cta-overlay"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-heading">
+        <SectionLabel text="GET STARTED" mods="is-white" />
+        <h2 class="cta-title">Ready To Build A Tourism Plan That Gets Used?</h2>
+        <p class="cta-text">Book a 20-minute call with a senior advisor and leave with one clear next step for your destination.</p>
+      </div>
+      <div class="cta-actions">
+        <div class="cta-contact">
+          <div class="cta-avatar"><Portrait spec={{bg: '#c9c2b6', skin: '#c99a7a', hair: '#2b1d15', top: '#224032', long: true}} /></div>
+          <div><p class="cta-contact-title">Not sure where to start?</p><p class="cta-contact-text">A 20-minute call is usually enough.</p></div>
+        </div>
+        <Button text="Book a Consultation" variant="light" href="/contact/" />
+      </div>
+    </div>
+  </div>
+</section>

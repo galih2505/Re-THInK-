@@ -1,0 +1,67 @@
+---
+/** "Real case study": the case studies in a slider (CASES in src/content/cases.ts). */
+import {CASES} from '../../content/cases';
+import ArrowBox from '../ui/ArrowBox.astro';
+import Portrait from '../ui/Portrait.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import SliderArrows from '../ui/SliderArrows.astro';
+---
+
+<section class="cases" id="cases">
+  <div class="dot-pattern is-cases"></div>
+  <div class="container">
+    <div class="cases-inner">
+      <div class="cases-header">
+        <div class="cases-heading">
+          <SectionLabel text="REAL CASE STUDY" mods="is-light" />
+          <h2 class="cases-title">Helping A Growing Destination Reach<br />Its Next Stage Of Growth</h2>
+        </div>
+      </div>
+      <div class="slider is-top" data-slider>
+        <div class="slider-mask is-wide">
+          {
+            CASES.map(item => (
+              <div class="slider-slide">
+                <div class="case-card">
+                  <div class="case-media"><Scene name={item.scene} class="case-image" /></div>
+                  <div class="case-content">
+                    <div class="case-main">
+                      <div class="case-top">
+                        <div class="case-text-wrapper">
+                          <p class="case-category">{item.category}</p>
+                          <h3 class="case-title">{item.title}</h3>
+                          <p class="case-text">{item.excerpt}</p>
+                        </div>
+                        <a class="case-link" href={`/case-studies/${item.slug}/`}>
+                          Read More <ArrowBox mods="is-outline" />
+                        </a>
+                      </div>
+                      <div class="case-author">
+                        <div class="case-author-text">
+                          <p class="case-author-name">{item.client.name}</p>
+                          <p class="case-author-role">{item.client.role}</p>
+                        </div>
+                        <div class="case-avatar"><Portrait spec={item.client.portrait} /></div>
+                      </div>
+                    </div>
+                    <div class="case-divider" />
+                    <div class="case-stats">
+                      {item.results.map(r => (
+                        <div class="case-stat">
+                          <p class="case-stat-label">{r.label}</p>
+                          <p class="case-stat-number">{r.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <SliderArrows position="is-top" next="is-primary" />
+      </div>
+    </div>
+  </div>
+</section>

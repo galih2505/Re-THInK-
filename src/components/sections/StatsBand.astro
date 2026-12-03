@@ -1,0 +1,22 @@
+---
+/** A row of figures with thin lines between them. */
+interface Props {
+  items: {label: string; value: string}[];
+  plain?: boolean;
+}
+const {items, plain = false} = Astro.props;
+---
+
+<div class:list={['detail-stats', plain && 'is-plain']}>
+  {
+    items.map((item, i) => (
+      <>
+        {i > 0 && <div class="detail-stat-line" />}
+        <div class="detail-stat">
+          <p class="detail-stat-label">{item.label}</p>
+          <p class="detail-stat-value">{item.value}</p>
+        </div>
+      </>
+    ))
+  }
+</div>

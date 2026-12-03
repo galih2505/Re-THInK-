@@ -34,6 +34,12 @@ const blog = defineCollection({
       coverAlt: z.string().max(200).default(''),
       /** Lowercase words; each gets a page at `/blog/tags/<tag>/`. */
       tags: z.array(z.string().min(1).max(40)).max(10).default([]),
+      /** The label on the post's card ("Strategy", "Technology"…). */
+      category: z.string().min(1).max(40),
+      /** The label's colour; none = the default green. */
+      tone: z.enum(['lilac', 'mint', 'sand', 'ice']).optional(),
+      /** The drawn picture for the card and the top of the post (src/lib/art/palettes.ts), until it has a `cover`. */
+      scene: z.string().min(1).max(40).optional(),
       /** `true`: built in `npm run dev` only, never published. */
       draft: z.boolean().default(false),
     }),

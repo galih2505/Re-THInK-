@@ -1,0 +1,17 @@
+---
+/** The site's button: a link with its text and sliding arrows. Goes to the contact page unless `href` says otherwise. */
+import ArrowBox from './ArrowBox.astro';
+
+interface Props {
+  text: string;
+  href?: string;
+  /** `light`, `ghost`… : adds `is-<variant>`. */
+  variant?: string;
+  /** Arrows before the text. */
+  iconFirst?: boolean;
+  class?: string;
+}
+const {text, href = '/contact/', variant, iconFirst = false, class: extra} = Astro.props;
+---
+
+<a class:list={['button', variant && `is-${variant}`, extra]} href={href}>{iconFirst && <ArrowBox mods="is-first" />}<span class="button-text-box"><span class="button-text" data-text={text}>{text}</span></span>{!iconFirst && <ArrowBox />}</a>

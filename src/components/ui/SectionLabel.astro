@@ -1,0 +1,10 @@
+---
+/** The small capital line above a heading. `mods`: e.g. `is-light`, `is-white`. */
+interface Props {
+  text: string;
+  mods?: string;
+}
+const {text, mods} = Astro.props;
+---
+
+<p class:list={['section-label', mods]}>{text}</p>

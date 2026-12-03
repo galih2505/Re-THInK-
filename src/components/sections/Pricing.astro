@@ -1,0 +1,89 @@
+---
+/** The three plans with tabs (PLANS in src/content/pricing.ts). On the Pricing page (`page`) it drops its own heading. */
+import {PLANS} from '../../content/pricing';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Scene from '../ui/Scene.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+
+interface Props {
+  page?: boolean;
+}
+const {page = false} = Astro.props;
+---
+
+<section class:list={['pricing', page && 'is-page']} id="pricing">
+  <div class="container">
+    <div class="pricing-inner">
+      {
+        !page && (
+          <div class="section-header">
+            <SectionLabel text="PRICING PLAN" />
+            <h2 class="heading-style-h2">Pick The Level<br />Of Support That Fits</h2>
+          </div>
+        )
+      }
+      <div class="pricing-body" data-tabs>
+        <div class="pricing-tabs" role="tablist">
+          {
+            PLANS.map((plan, i) => (
+              <button class:list={['pricing-tab', i === 0 && 'is-open']} type="button" role="tab" aria-selected={String(i === 0)} data-tab={i}>
+                {plan.name}
+              </button>
+            ))
+          }
+        </div>
+        <div class="pricing-tab-content">
+          {
+            PLANS.map((plan, i) => (
+              <div class:list={['pricing-pane', i === 0 && 'is-active']} data-pane={i} role="tabpanel">
+                <div class="pricing-details">
+                  <div class="pricing-summary">
+                    <div class="pricing-plan">
+                      <h3 class="pricing-plan-title">{plan.name}</h3>
+                      <p class="pricing-plan-text">{plan.text}</p>
+                    </div>
+                    <div class="pricing-price-row">
+                      <p class="pricing-price">
+                        {plan.price} USD / <span class="pricing-price-period">month</span>
+                      </p>
+                      <div class="pricing-discount">
+                        <p class="pricing-old-price">{plan.oldPrice}</p>
+                        <p class="pricing-save-tag">{plan.save}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pricing-included">
+                    <p class="pricing-included-title">What’s Included:</p>
+                    <ul class="pricing-included-grid">
+                      {plan.items.map(item => (
+                        <li class="pricing-included-item">
+                          <span class="pricing-check"><Icon name="check" /></span>{item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="pricing-actions">
+                    <Button text="Get Started" href={`/contact/?plan=${plan.slug}`} />
+                    <p class="pricing-duration">
+                      <span class="pricing-duration-icon"><Icon name="clock" /></span>{plan.duration}
+                    </p>
+                  </div>
+                </div>
+                <div class="pricing-media">
+                  <Scene name={plan.scene} class="pricing-image" />
+                  <div class="pricing-overlay"></div>
+                  <div class="pricing-stat">
+                    <p class="pricing-stat-number">{plan.stat}</p>
+                    <p class="pricing-stat-label">{plan.statLabel}</p>
+                  </div>
+                  <p class="pricing-pill">{plan.pill}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+/** Client quotes in a slider (TESTIMONIALS in src/content/home.ts). */
+import {TESTIMONIALS} from '../../content/home';
+import Icon from '../ui/Icon.astro';
+import Portrait from '../ui/Portrait.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+import SliderArrows from '../ui/SliderArrows.astro';
+---
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-inner">
+      <div class="testimonials-header">
+        <div class="testimonials-heading">
+          <SectionLabel text="TESTIMONIAL" />
+          <h2 class="heading-style-h2">Real Results for Places And Tourism Leaders</h2>
+        </div>
+      </div>
+      <div class="slider is-top" data-slider>
+        <div class="slider-mask is-wide">
+          {
+            TESTIMONIALS.map(t => (
+              <div class="slider-slide">
+                <div class="testimonial-card">
+                  <div class="testimonial-media"><Portrait spec={t.portrait} /></div>
+                  <div class="testimonial-body">
+                    <div class="testimonial-main">
+                      <p class="testimonial-quote">{t.quote}</p>
+                      <div class="testimonial-author">
+                        <p class="testimonial-name">{t.name}</p>
+                        <p class="testimonial-role">{t.role}</p>
+                      </div>
+                    </div>
+                    <div class="testimonial-divider"></div>
+                    <div class="testimonial-side">
+                      <span class="testimonial-quote-icon"><Icon name="quote" /></span>
+                      <div class="testimonial-stat">
+                        <p class="testimonial-stat-number">{t.stat}</p>
+                        <p class="testimonial-stat-label">{t.statLabel}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <SliderArrows position="is-top" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -3,7 +3,10 @@
  * One page per tag in use: `/blog/tags/<tag>/`, built from the posts' `tags`
  * front matter. A tag nobody uses has no page.
  */
-import PostCard from '../../../components/PostCard.astro';
+import BlogCard from '../../../components/sections/BlogCard.astro';
+import Cta from '../../../components/sections/Cta.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Button from '../../../components/ui/Button.astro';
 import Base from '../../../layouts/Base.astro';
 import {publishedPosts, tagsOf} from '../../../lib/posts';
 
@@ -13,16 +16,19 @@ export async function getStaticPaths() {
 
 const {tag} = Astro.props;
 const count = tag.posts.length;
+const label = tag.label.charAt(0).toUpperCase() + tag.label.slice(1);
 ---
 
-<Base title={`Posts tagged #${tag.label}`} description={`${count} ${count === 1 ? 'post' : 'posts'} tagged #${tag.label}.`}>
-  <section class="wrap section">
-    <p class="eyebrow"><a href="/blog/">Blog</a></p>
-    <h1>#{tag.label}</h1>
-    <p class="lede">{count} {count === 1 ? 'post' : 'posts'}.</p>
-    <div class="grid grid-3">
-      {tag.posts.map((post, i) => <PostCard post={post} as="h2" eager={i < 3} />)}
+<Base title={`Posts about ${label}`} description={`${count} ${count === 1 ? 'post' : 'posts'} about ${label} from the Re-THInK blog.`} light current="blog">
+  <PageHero eyebrow="OUR BLOG" lead="Notes On" accent={label} text={`${count} ${count === 1 ? 'post' : 'posts'}.`}>
+    <Fragment slot="actions"><Button text="All Articles" href="/blog/" variant="ghost" /></Fragment>
+  </PageHero>
+  <section class="blog-list-section">
+    <div class="container">
+      <div class="blog-list-inner">
+        <div class="blog-list-grid">{tag.posts.map(post => <BlogCard post={post} />)}</div>
+      </div>
     </div>
-    <p><a href="/blog/">← All posts</a></p>
   </section>
+  <Cta />
 </Base>

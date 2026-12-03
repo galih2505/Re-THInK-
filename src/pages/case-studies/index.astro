@@ -1,0 +1,61 @@
+---
+/** /case-studies/: every case study as a card. Words: CASES in src/content/cases.ts. */
+import Cta from '../../components/sections/Cta.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import ArrowBox from '../../components/ui/ArrowBox.astro';
+import Portrait from '../../components/ui/Portrait.astro';
+import Scene from '../../components/ui/Scene.astro';
+import {CASES} from '../../content/cases';
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Case Studies" description="How Re-THInK helps destinations, hotels and parks grow responsibly." light current="cases">
+  <PageHero eyebrow="CASE STUDY" lead="Real Tourism Challenges, Responsible" accent="Solutions, And Measurable Results" />
+  <section class="cases-list-section">
+    <div class="container">
+      <div class="cases-list-items">
+        {
+          CASES.map(item => (
+            <article class="cases-list-card">
+              <div class="cases-list-media"><Scene name={item.scene} class="cases-list-image" /></div>
+              <div class="cases-list-content">
+                <div class="cases-list-main">
+                  <div class="cases-list-top">
+                    <div class="cases-list-text">
+                      <p class="cases-list-category">{item.category}</p>
+                      <h2 class="cases-list-title">{item.title}</h2>
+                      <p class="cases-list-summary">{item.excerpt}</p>
+                    </div>
+                    <a class="cases-list-link" href={`/case-studies/${item.slug}/`}>
+                      <span>Read More</span>
+                      <ArrowBox mods="is-dark" />
+                    </a>
+                  </div>
+                  <div class="cases-list-line" />
+                  <div class="cases-list-stats">
+                    {item.results.map(r => (
+                      <div class="cases-list-stat">
+                        <p class="cases-list-stat-label">{r.label}</p>
+                        <p class="cases-list-stat-value">{r.value}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div class="cases-list-divider" />
+                <div class="cases-list-client">
+                  <div class="cases-list-client-media"><Portrait spec={item.client.portrait} /></div>
+                  <p class="cases-list-quote">{item.quote}</p>
+                  <div class="cases-list-client-text">
+                    <p class="cases-list-client-name">{item.client.name}</p>
+                    <p class="cases-list-client-role">{item.client.role}</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

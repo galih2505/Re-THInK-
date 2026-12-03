@@ -1,0 +1,59 @@
+---
+/** The first screen of the home page. */
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import Scene from '../ui/Scene.astro';
+
+/** The sample chart: three days, each bar's height and label (the bar heights are classes in global.css). */
+const bars = [
+  {day: 'Mon', label: '64%', height: 'is-h64', dark: true},
+  {day: 'Tue', label: '52%', height: 'is-h52'},
+  {day: 'Wed', label: '22%', height: 'is-h28'},
+];
+---
+
+<header class="hero">
+  <div class="hero-card">
+    <Scene name="hero" class="hero-image" />
+    <div class="hero-overlay"></div>
+    <div class="hero-main">
+      <div class="hero-heading-wrapper">
+        <h1 class="hero-title">Guide Your Destination<br />Toward Responsible <span class="text-accent">Tourism</span><br /><span class="text-accent">Futures</span>.</h1>
+        <p class="hero-text">We help destinations and hotels grow responsibly, with smart tools and lasting know-how.</p>
+      </div>
+      <div class="hero-chart" aria-label="Sample impact dashboard">
+        <div class="chart-top">
+          <div><p class="chart-label">Local Benefit</p><p class="chart-value">84.6%</p></div>
+          <span class="chart-badge"><Icon name="arrowUpRight" /></span>
+        </div>
+        <div class="chart-bars">
+          {
+            bars.map(bar => (
+              <div class="chart-col">
+                <div class="chart-track">
+                  <div class:list={['chart-fill', bar.dark && 'is-dark', bar.height]}>
+                    <span>{bar.label}</span>
+                  </div>
+                </div>
+                <span class="chart-day">{bar.day}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-cta-card">
+        <div class="hero-badges">
+          <div class="hero-badge"><Icon name="shield" /><span>Responsible tourism specialists</span></div>
+          <div class="hero-badge"><Icon name="lock" /><span>Data on every engagement</span></div>
+        </div>
+        <div class="hero-cta-row">
+          <p class="hero-cta-label">START YOUR JOURNEY</p>
+          <Button text="Book a Consultation" variant="light" />
+        </div>
+      </div>
+      <a class="hero-scroll" href="#about">Scroll More <span class="hero-scroll-icon"><Icon name="arrowDown" /></span></a>
+    </div>
+  </div>
+</header>

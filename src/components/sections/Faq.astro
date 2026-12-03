@@ -1,0 +1,31 @@
+---
+/** "Before The First Call": the questions in FAQS (src/content/home.ts). */
+import {FAQS} from '../../content/home';
+import Icon from '../ui/Icon.astro';
+import SectionLabel from '../ui/SectionLabel.astro';
+---
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-inner">
+      <div class="faq-heading">
+        <SectionLabel text="WHAT YOU’VE ASKED" />
+        <h2 class="heading-style-h2">Before The First Call</h2>
+        <p class="text-large is-faq">A few things partners usually want to know before we start working together.</p>
+      </div>
+      <div class="faq-list">
+        {
+          FAQS.map((item, i) => (
+            <div class:list={['faq-item', i === 0 && 'is-open']} data-faq>
+              <button class="faq-question" type="button" aria-expanded={String(i === 0)}>
+                <span class="faq-question-text">{item.question}</span>
+                <span class="faq-icon is-plus"><Icon name="plus" /></span><span class="faq-icon is-minus"><Icon name="minus" /></span>
+              </button>
+              <div class="faq-answer"><p>{item.answer}</p></div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

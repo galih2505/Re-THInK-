@@ -1,45 +1,67 @@
 ---
-/**
- * The blog list, built from the Markdown files in `src/content/blog/`.
- * Prerendered like every page: a new post goes live with the next Publish.
- * Lists every post on one page; past ~30 posts, page it with Astro's
- * `paginate()` (`/blog/2/`…), keeping this page as page 1.
- */
-import PostCard from '../../components/PostCard.astro';
+/** /blog/: the newest post large, the next two beside it, then every post. Posts: src/content/blog/*.md. */
+import BlogCard from '../../components/sections/BlogCard.astro';
+import Cta from '../../components/sections/Cta.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import ArrowBox from '../../components/ui/ArrowBox.astro';
+import PostPicture from '../../components/sections/PostPicture.astro';
 import Base from '../../layouts/Base.astro';
-import {publishedPosts, tagHref, tagsOf} from '../../lib/posts';
+import {formatDate, postHref, publishedPosts} from '../../lib/posts';
 
 const posts = await publishedPosts();
-const tags = tagsOf(posts);
+const [first, ...rest] = posts;
+const side = rest.slice(0, 2);
 ---
 
-<Base title="Blog" description="Stories, guides and updates.">
-  <section class="wrap section">
-    <h1>Blog</h1>
-    <p class="lede">Stories, guides and updates.</p>
-    {
-      tags.length > 0 && (
-        <nav aria-label="Topics">
-          <ul class="chips">
-            {tags.map(tag => (
-              <li>
-                <a class="chip" href={tagHref(tag.label)}>#{tag.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
-    {
-      posts.length ? (
-        <div class="grid grid-3">
-          {posts.map((post, i) => (
-            <PostCard post={post} as="h2" eager={i < 3} />
-          ))}
-        </div>
-      ) : (
-        <p class="muted">No posts yet. Check back soon.</p>
-      )
-    }
+<Base title="Blog" description="Ideas and practical guides on responsible tourism, hospitality and smart technology." light current="blog">
+  <PageHero eyebrow="OUR BLOG" lead="Notes On Responsible Tourism," accent="Hospitality And Smart Technology" />
+  <section class="blog-list-section">
+    <div class="container">
+      <div class="blog-list-inner">
+        {
+          first && (
+            <div class="blog-list-top">
+              <a class="blog-list-featured" href={postHref(first)}>
+                <PostPicture post={first} class="blog-list-featured-image" sizes="(min-width: 992px) 800px, 100vw" eager />
+                <div class="blog-list-featured-overlay" />
+                <div class="blog-list-featured-content">
+                  <div class="blog-meta">
+                    <p class:list={['blog-tag', first.data.tone && `is-${first.data.tone}`]}>{first.data.category}</p>
+                    <p class="blog-date is-light">{formatDate(first.data.publishedAt)}</p>
+                  </div>
+                  <div class="blog-list-featured-heading">
+                    <h2 class="blog-list-featured-title">{first.data.title}</h2>
+                    <p class="blog-list-featured-excerpt">{first.data.description}</p>
+                  </div>
+                  <span class="blog-list-featured-more">
+                    Read More <ArrowBox />
+                  </span>
+                </div>
+              </a>
+              <div class="blog-list-side">
+                {side.map((post, k) => (
+                  <>
+                    {k > 0 && <div class="blog-list-line" />}
+                    <a class="blog-list-side-item" href={postHref(post)}>
+                      <div class="blog-list-side-media"><PostPicture post={post} class="blog-image" sizes="200px" /></div>
+                      <div class="blog-list-side-content">
+                        <div class="blog-meta">
+                          <p class:list={['blog-tag', post.data.tone && `is-${post.data.tone}`]}>{post.data.category}</p>
+                          <p class="blog-date">{formatDate(post.data.publishedAt)}</p>
+                        </div>
+                        <h3 class="blog-list-side-title">{post.data.title}</h3>
+                      </div>
+                    </a>
+                  </>
+                ))}
+              </div>
+            </div>
+          )
+        }
+        <div class="blog-list-line"></div>
+        <div class="blog-list-grid">{posts.map(post => <BlogCard post={post} />)}</div>
+      </div>
+    </div>
   </section>
+  <Cta />
 </Base>
